@@ -21,6 +21,15 @@ class AppliedTests(unittest.TestCase):
             self.assertEqual(info["min_tokens_at_95"], "Router")
             self.assertEqual(info["pareto"], ["S-short","S-guide","Router"])
 
+    def test_chart_stable_across_math_libraries(self):
+        from unittest.mock import patch
+        import math
+        points = [dict(plan="S-guide", micro_yuan=316020, n=500, success=480)]
+        reference = ops.chart(points)
+        log10 = math.log10
+        with patch("operations.math.log10", side_effect=lambda x: math.nextafter(log10(x), math.inf)):
+            self.assertEqual(reference, ops.chart(points))
+
     def test_shadow(self):
         with tempfile.TemporaryDirectory() as temp:
             report = ops.shadow(Path(temp))

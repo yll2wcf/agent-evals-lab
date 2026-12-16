@@ -53,7 +53,7 @@ def eligible(points, goal=0.95):
 
 
 def chart(points):
-    # 横轴为对数，仅绘制本练习中的正成本点。
+    # 对数轴上的浮点尾数因系统数学库而异。只对 SVG 坐标保留三位小数，原始指标不变。
     def xy(p):
         return (90 + math.log10(p["micro_yuan"] / 100000)*310, 325-(p["success"]/p["n"]-.88)*2180)
     s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-label="五种模拟方案的成本与成功率">',
@@ -63,21 +63,21 @@ def chart(points):
     for pct in [90, 92, 94, 95, 96, 98, 100]:
         y = 325-(pct/100-.88)*2180
         color = "#c16a27" if pct == 95 else "#cfdbde"
-        s += [f'<path d="M80,{y} H725" stroke="{color}" stroke-dasharray="4 3"/>',
-              f'<text x="33" y="{y+5}">{pct}%</text>']
+        s += [f'<path d="M80,{y:.3f} H725" stroke="{color}" stroke-dasharray="4 3"/>',
+              f'<text x="33" y="{y+5:.3f}">{pct}%</text>']
     for yuan in [.1, .2, .4, 1, 2, 4, 10]:
         x = 90 + math.log10(yuan*10)*310
-        s.append(f'<text x="{x}" y="331" text-anchor="middle">{yuan}</text>')
+        s.append(f'<text x="{x:.3f}" y="331" text-anchor="middle">{yuan}</text>')
     s += ['<text x="400" y="361" text-anchor="middle">费用（元，对数刻度）</text>',
           '<text x="400" y="391" text-anchor="middle" fill="#677b83">虚构价格与用量 · 橙色虚线为预设的 95% 目标</text>']
-    line = " ".join(f"{x},{y}" for x,y in map(xy, sorted(pareto(points), key=lambda p:p["micro_yuan"])))
+    line = " ".join(f"{x:.3f},{y:.3f}" for x,y in map(xy, sorted(pareto(points), key=lambda p:p["micro_yuan"])))
     s.append(f'<polyline points="{line}" fill="none" stroke="#148374" stroke-width="2.5"/>')
     for p in points:
         x, y = xy(p)
         color = "#10796b" if p in pareto(points) else "#8498a3"
         d = -72 if p["plan"] == "S-guide" else (-60 if x > 635 else 11)
-        s += [f'<circle cx="{x}" cy="{y}" r="6" fill="{color}"/>',
-              f'<text x="{x+d}" y="{y+18 if x>635 else y-6}" font-weight="bold">{p["plan"]}</text>']
+        s += [f'<circle cx="{x:.3f}" cy="{y:.3f}" r="6" fill="{color}"/>',
+              f'<text x="{x+d:.3f}" y="{y+18 if x>635 else y-6:.3f}" font-weight="bold">{p["plan"]}</text>']
     return "".join(s) + "</g></svg>"
 
 
