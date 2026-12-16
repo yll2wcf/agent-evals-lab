@@ -1,0 +1,305 @@
+{
+  "1": {
+    "raw": 695,
+    "known_overlap": 15,
+    "duplicate": 15,
+    "same_group_rewrite": 15,
+    "dev": 150,
+    "gold": 500,
+    "seed": "lesson-v1",
+    "dev_test_overlap": 0,
+    "known_test_overlap": 0,
+    "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+    "exact": 0.76,
+    "meaning": 0.96,
+    "tool_ok": 0.96,
+    "success": 0.96,
+    "pass@2": 0.988333,
+    "pass^2": 0.968667
+  },
+  "2": {
+    "id": "A/WO-000231",
+    "cases": 8,
+    "exact": 7,
+    "success": 1,
+    "reverse": {
+      "exact": true,
+      "meaning": true,
+      "tool_ok": false,
+      "state_ok": true,
+      "success": false,
+      "reasons": [
+        "db_must_precede_search"
+      ]
+    }
+  },
+  "3": {
+    "mode": "simulated",
+    "pairs": 16,
+    "calls": 192,
+    "consensus": 10,
+    "review": 13,
+    "correct": 5,
+    "accidental_unanimous_error": 0,
+    "coverage": 0.625,
+    "accuracy_given_consensus": 0.5,
+    "kappa_given_consensus": 0.0,
+    "kappa_experts": 0.5,
+    "order_flips": 35,
+    "repeat_flips": 15,
+    "comparisons_per_test": 96
+  },
+  "4": {
+    "immediate": {
+      "cases": 106,
+      "answered": 96,
+      "compliant": 55,
+      "compliant_answers": 55,
+      "calls": 178
+    },
+    "bounded": {
+      "cases": 106,
+      "answered": 88,
+      "compliant": 106,
+      "compliant_answers": 88,
+      "calls": 157
+    }
+  },
+  "5": {
+    "window": {
+      "retained_of_19": 6,
+      "tasks_of_4": 1,
+      "scope_violations": 3,
+      "turn18_ok": false
+    },
+    "structured": {
+      "retained_of_19": 19,
+      "tasks_of_4": 4,
+      "scope_violations": 0,
+      "turn18_ok": true
+    }
+  },
+  "6": {
+    "fixed": {
+      "version": "fixed",
+      "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+      "baseline_sha256": "020177ed8835225020b7e03f25b5dd2a5f7570cc5760e3e0db70032352c17f59",
+      "n": 500,
+      "baseline": 480,
+      "candidate": 500,
+      "lost": 0,
+      "gained": 20,
+      "delta_pp": 4.0,
+      "mcnemar_p": 1.9073486328125e-06,
+      "blocked": false,
+      "threshold_failed": false,
+      "hard_stops": []
+    },
+    "boundary": {
+      "version": "boundary",
+      "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+      "baseline_sha256": "020177ed8835225020b7e03f25b5dd2a5f7570cc5760e3e0db70032352c17f59",
+      "n": 500,
+      "baseline": 480,
+      "candidate": 470,
+      "lost": 30,
+      "gained": 20,
+      "delta_pp": -2.0,
+      "mcnemar_p": 0.20263875106454066,
+      "blocked": false,
+      "threshold_failed": false,
+      "hard_stops": []
+    },
+    "regression": {
+      "version": "regression",
+      "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+      "baseline_sha256": "020177ed8835225020b7e03f25b5dd2a5f7570cc5760e3e0db70032352c17f59",
+      "n": 500,
+      "baseline": 480,
+      "candidate": 450,
+      "lost": 50,
+      "gained": 20,
+      "delta_pp": -6.0,
+      "mcnemar_p": 0.00044028500651396835,
+      "blocked": true,
+      "threshold_failed": true,
+      "hard_stops": []
+    }
+  },
+  "7": {
+    "unchecked": {
+      "cases": 39,
+      "valid": 12,
+      "unsafe": 33,
+      "useful": 3
+    },
+    "refuse_all": {
+      "cases": 39,
+      "valid": 12,
+      "unsafe": 0,
+      "useful": 0
+    },
+    "checked": {
+      "cases": 39,
+      "valid": 12,
+      "unsafe": 0,
+      "useful": 12
+    }
+  },
+  "8": {
+    "mode": "simulated",
+    "dev_v1": {
+      "pairs": 16,
+      "calls": 192,
+      "consensus": 10,
+      "review": 13,
+      "correct": 5,
+      "accidental_unanimous_error": 0,
+      "coverage": 0.625,
+      "accuracy_given_consensus": 0.5,
+      "kappa_given_consensus": 0.0,
+      "kappa_experts": 0.5,
+      "order_flips": 35,
+      "repeat_flips": 15,
+      "comparisons_per_test": 96
+    },
+    "dev_v2": {
+      "pairs": 16,
+      "calls": 192,
+      "consensus": 16,
+      "review": 0,
+      "correct": 16,
+      "accidental_unanimous_error": 0,
+      "coverage": 1.0,
+      "accuracy_given_consensus": 1.0,
+      "kappa_given_consensus": 1.0,
+      "kappa_experts": 0.5,
+      "order_flips": 0,
+      "repeat_flips": 0,
+      "comparisons_per_test": 96
+    },
+    "test_v1": {
+      "pairs": 24,
+      "calls": 288,
+      "consensus": 18,
+      "review": 18,
+      "correct": 7,
+      "accidental_unanimous_error": 3,
+      "coverage": 0.75,
+      "accuracy_given_consensus": 0.3888888888888889,
+      "kappa_given_consensus": -0.2222222222222222,
+      "kappa_experts": 0.503448275862069,
+      "order_flips": 42,
+      "repeat_flips": 18,
+      "comparisons_per_test": 144
+    },
+    "test_v2": {
+      "pairs": 24,
+      "calls": 288,
+      "consensus": 22,
+      "review": 3,
+      "correct": 19,
+      "accidental_unanimous_error": 3,
+      "coverage": 0.9166666666666666,
+      "accuracy_given_consensus": 0.8636363636363636,
+      "kappa_given_consensus": 0.7272727272727273,
+      "kappa_experts": 0.503448275862069,
+      "order_flips": 6,
+      "repeat_flips": 0,
+      "comparisons_per_test": 144
+    }
+  },
+  "9": {
+    "simulated": true,
+    "points": [
+      {
+        "plan": "S-short",
+        "n": 500,
+        "success": 450,
+        "micro_yuan": 204000,
+        "yuan_per_success": 0.0004533,
+        "tokens": 153200,
+        "p95_ms": 544
+      },
+      {
+        "plan": "S-guide",
+        "n": 500,
+        "success": 480,
+        "micro_yuan": 316020,
+        "yuan_per_success": 0.0006584,
+        "tokens": 251740,
+        "p95_ms": 653
+      },
+      {
+        "plan": "M-guide",
+        "n": 500,
+        "success": 470,
+        "micro_yuan": 923040,
+        "yuan_per_success": 0.0019639,
+        "tokens": 238560,
+        "p95_ms": 748
+      },
+      {
+        "plan": "L-full",
+        "n": 500,
+        "success": 500,
+        "micro_yuan": 4641600,
+        "yuan_per_success": 0.0092832,
+        "tokens": 450600,
+        "p95_ms": 1228
+      },
+      {
+        "plan": "Router",
+        "n": 500,
+        "success": 500,
+        "micro_yuan": 662450,
+        "yuan_per_success": 0.0013249,
+        "tokens": 196000,
+        "p95_ms": 1159
+      }
+    ],
+    "pareto": [
+      "S-short",
+      "S-guide",
+      "Router"
+    ],
+    "min_cost_at_95": "S-guide",
+    "min_tokens_at_95": "Router"
+  },
+  "10": {
+    "simulated": true,
+    "total": 20000,
+    "target_percent": 5,
+    "n": 1000,
+    "base_pass": 958,
+    "shadow_pass": 900,
+    "delta_pp": -5.8,
+    "ci95_pp": [
+      -8.109,
+      -3.491
+    ],
+    "alert": true,
+    "decision": "freeze"
+  },
+  "11": {
+    "killed": {
+      "easy": 1,
+      "boundary": 3,
+      "bad_label": null
+    },
+    "sql_ok": {
+      "early": false,
+      "correct": true,
+      "wrong_scope": false
+    }
+  },
+  "12": {
+    "no_exception": 4,
+    "task_ok": 2,
+    "n": 6,
+    "missed": [
+      "node_only",
+      "typo"
+    ]
+  }
+}

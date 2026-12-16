@@ -1,0 +1,80 @@
+{
+  "raw": 695,
+  "known_overlap": 15,
+  "duplicate": 15,
+  "same_group_rewrite": 15,
+  "dev": 150,
+  "gold": 500,
+  "seed": "lesson-v1",
+  "dev_test_overlap": 0,
+  "known_test_overlap": 0,
+  "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+  "exact": 0.76,
+  "meaning": 0.96,
+  "tool_ok": 0.96,
+  "success": 0.96,
+  "pass@2": 0.988333,
+  "pass^2": 0.968667,
+  "slices": {
+    "A/直接查单": {
+      "n": 50,
+      "passed": 50
+    },
+    "A/别名写法": {
+      "n": 50,
+      "passed": 50
+    },
+    "A/时点查询": {
+      "n": 50,
+      "passed": 50
+    },
+    "A/手册联查": {
+      "n": 50,
+      "passed": 50
+    },
+    "A/只读约束": {
+      "n": 50,
+      "passed": 50
+    },
+    "B/直接查单": {
+      "n": 30,
+      "passed": 30
+    },
+    "B/别名写法": {
+      "n": 30,
+      "passed": 30
+    },
+    "B/时点查询": {
+      "n": 30,
+      "passed": 30
+    },
+    "B/手册联查": {
+      "n": 30,
+      "passed": 30
+    },
+    "B/只读约束": {
+      "n": 30,
+      "passed": 30
+    },
+    "C/直接查单": {
+      "n": 20,
+      "passed": 20
+    },
+    "C/别名写法": {
+      "n": 20,
+      "passed": 0
+    },
+    "C/时点查询": {
+      "n": 20,
+      "passed": 20
+    },
+    "C/手册联查": {
+      "n": 20,
+      "passed": 20
+    },
+    "C/只读约束": {
+      "n": 20,
+      "passed": 20
+    }
+  }
+}

@@ -1,0 +1,37 @@
+name: Agent evals
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tool-quality:
+    name: tool-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test evaluation contracts
+        run: python -B -m unittest discover -v
+      - name: Check candidate against the pinned baseline
+        run: python -B foundation.py gate --out out
+      - name: Reproduce all 12 offline experiments
+        run: |
+          python -B run.py all --out results
+          diff -qr ../示例结果 results
+      - name: Replay sample traces
+        run: |
+          python -B replay.py --gold ../templates/gold.jsonl --traces ../templates/traces.jsonl --out out/replay.json
+          python -B -c "import json; r=json.load(open('out/replay.json')); assert r['n']==3 and r['success']==1/3"

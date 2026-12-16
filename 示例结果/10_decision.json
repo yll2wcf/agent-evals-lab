@@ -1,0 +1,15 @@
+{
+  "simulated": true,
+  "total": 20000,
+  "target_percent": 5,
+  "n": 1000,
+  "base_pass": 958,
+  "shadow_pass": 900,
+  "delta_pp": -5.8,
+  "ci95_pp": [
+    -8.109,
+    -3.491
+  ],
+  "alert": true,
+  "decision": "freeze"
+}

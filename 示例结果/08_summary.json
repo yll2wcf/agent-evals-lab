@@ -1,0 +1,63 @@
+{
+  "mode": "simulated",
+  "dev_v1": {
+    "pairs": 16,
+    "calls": 192,
+    "consensus": 10,
+    "review": 13,
+    "correct": 5,
+    "accidental_unanimous_error": 0,
+    "coverage": 0.625,
+    "accuracy_given_consensus": 0.5,
+    "kappa_given_consensus": 0.0,
+    "kappa_experts": 0.5,
+    "order_flips": 35,
+    "repeat_flips": 15,
+    "comparisons_per_test": 96
+  },
+  "dev_v2": {
+    "pairs": 16,
+    "calls": 192,
+    "consensus": 16,
+    "review": 0,
+    "correct": 16,
+    "accidental_unanimous_error": 0,
+    "coverage": 1.0,
+    "accuracy_given_consensus": 1.0,
+    "kappa_given_consensus": 1.0,
+    "kappa_experts": 0.5,
+    "order_flips": 0,
+    "repeat_flips": 0,
+    "comparisons_per_test": 96
+  },
+  "test_v1": {
+    "pairs": 24,
+    "calls": 288,
+    "consensus": 18,
+    "review": 18,
+    "correct": 7,
+    "accidental_unanimous_error": 3,
+    "coverage": 0.75,
+    "accuracy_given_consensus": 0.3888888888888889,
+    "kappa_given_consensus": -0.2222222222222222,
+    "kappa_experts": 0.503448275862069,
+    "order_flips": 42,
+    "repeat_flips": 18,
+    "comparisons_per_test": 144
+  },
+  "test_v2": {
+    "pairs": 24,
+    "calls": 288,
+    "consensus": 22,
+    "review": 3,
+    "correct": 19,
+    "accidental_unanimous_error": 3,
+    "coverage": 0.9166666666666666,
+    "accuracy_given_consensus": 0.8636363636363636,
+    "kappa_given_consensus": 0.7272727272727273,
+    "kappa_experts": 0.503448275862069,
+    "order_flips": 6,
+    "repeat_flips": 0,
+    "comparisons_per_test": 144
+  }
+}

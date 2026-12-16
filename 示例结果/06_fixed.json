@@ -1,0 +1,137 @@
+{
+  "version": "fixed",
+  "gold_sha256": "7cbf590a93e553e7751e3d1eedcb2f90aa91b44bc29afe77348f11ccd04c7aba",
+  "baseline_sha256": "020177ed8835225020b7e03f25b5dd2a5f7570cc5760e3e0db70032352c17f59",
+  "n": 500,
+  "baseline": 480,
+  "candidate": 500,
+  "lost": 0,
+  "gained": 20,
+  "delta_pp": 4.0,
+  "mcnemar_p": 1.9073486328125e-06,
+  "blocked": false,
+  "threshold_failed": false,
+  "hard_stops": [],
+  "changes": [
+    {
+      "id": "C/WO-000560",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000551",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000547",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000567",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000554",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000555",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000572",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000546",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000569",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000566",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000543",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000549",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000563",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000564",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000568",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000571",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000552",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000565",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000545",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    },
+    {
+      "id": "C/WO-000556",
+      "baseline_ok": false,
+      "candidate_ok": true,
+      "reasons": []
+    }
+  ]
+}

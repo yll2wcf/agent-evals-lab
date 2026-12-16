@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.csv -text
+lab/vendor/pocketflow/* -text
+示例结果/** -text linguist-generated=true
+开始学习.html linguist-generated=true
+Agent评估实战.md linguist-generated=true
+lab/vendor/** linguist-vendored=true

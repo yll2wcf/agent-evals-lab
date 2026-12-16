@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.env*
+*.local.json
+*.pem
+*.key
+*.log
+results/
+out/
+private/
+08_human_reviews.jsonl
+03_live_*.jsonl

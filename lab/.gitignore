@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+results/
+out/
+judges.local.json
+.env*
+*.local.json

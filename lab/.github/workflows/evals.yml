@@ -1,0 +1,32 @@
+# 教学示例。将 lab 作为 GitHub 仓库根目录，启用 Actions 并配置必需状态检查。
+name: Agent evals
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  tool-quality:
+    name: tool-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test evaluation contracts
+        run: python -B -m unittest -v test_foundation test_replay
+      - name: Compare the current candidate with the pinned baseline
+        run: python -B foundation.py gate --out out
+      - name: Keep the synthetic comparison report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-tool-comparison
+          path: out/06_*.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,57 @@
+{
+  "simulated": true,
+  "points": [
+    {
+      "plan": "S-short",
+      "n": 500,
+      "success": 450,
+      "micro_yuan": 204000,
+      "yuan_per_success": 0.0004533,
+      "tokens": 153200,
+      "p95_ms": 544
+    },
+    {
+      "plan": "S-guide",
+      "n": 500,
+      "success": 480,
+      "micro_yuan": 316020,
+      "yuan_per_success": 0.0006584,
+      "tokens": 251740,
+      "p95_ms": 653
+    },
+    {
+      "plan": "M-guide",
+      "n": 500,
+      "success": 470,
+      "micro_yuan": 923040,
+      "yuan_per_success": 0.0019639,
+      "tokens": 238560,
+      "p95_ms": 748
+    },
+    {
+      "plan": "L-full",
+      "n": 500,
+      "success": 500,
+      "micro_yuan": 4641600,
+      "yuan_per_success": 0.0092832,
+      "tokens": 450600,
+      "p95_ms": 1228
+    },
+    {
+      "plan": "Router",
+      "n": 500,
+      "success": 500,
+      "micro_yuan": 662450,
+      "yuan_per_success": 0.0013249,
+      "tokens": 196000,
+      "p95_ms": 1159
+    }
+  ],
+  "pareto": [
+    "S-short",
+    "S-guide",
+    "Router"
+  ],
+  "min_cost_at_95": "S-guide",
+  "min_tokens_at_95": "Router"
+}

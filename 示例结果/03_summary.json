@@ -1,0 +1,16 @@
+{
+  "mode": "simulated",
+  "pairs": 16,
+  "calls": 192,
+  "consensus": 10,
+  "review": 13,
+  "correct": 5,
+  "accidental_unanimous_error": 0,
+  "coverage": 0.625,
+  "accuracy_given_consensus": 0.5,
+  "kappa_given_consensus": 0.0,
+  "kappa_experts": 0.5,
+  "order_flips": 35,
+  "repeat_flips": 15,
+  "comparisons_per_test": 96
+}

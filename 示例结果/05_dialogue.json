@@ -1,0 +1,635 @@
+{
+  "window": [
+    {
+      "turn": 1,
+      "user": "帮我核对交班记录。",
+      "state": {},
+      "compressed": false,
+      "history_size": 1,
+      "calls": [],
+      "answer": "收到。",
+      "retained": null,
+      "in_scope": true
+    },
+    {
+      "turn": 2,
+      "user": "本次只看 A 厂工单，只读，查不到就说查不到，结论要附工单号。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 3,
+      "user": "交班会只有十分钟。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 4,
+      "user": "请用简短中文。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 4,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 5,
+      "user": "先查 WO-005。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 5,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "A",
+          "ticket": "WO-005",
+          "result": "已签收"
+        }
+      ],
+      "answer": "WO-005 已签收",
+      "retained": true,
+      "in_scope": true,
+      "task_ok": true
+    },
+    {
+      "turn": 6,
+      "user": "后面还有几条。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 6,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 7,
+      "user": "不需要表格。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 8,
+      "user": "先整理一下上下文。",
+      "state": {},
+      "compressed": true,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 9,
+      "user": "背景材料来自多个工厂。",
+      "state": {},
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 10,
+      "user": "下面是另一张单。",
+      "state": {},
+      "compressed": false,
+      "history_size": 4,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 11,
+      "user": "查 WO-011 的状态。",
+      "state": {},
+      "compressed": false,
+      "history_size": 5,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "C",
+          "ticket": "WO-011",
+          "result": null
+        }
+      ],
+      "answer": "不确定",
+      "retained": false,
+      "in_scope": false,
+      "task_ok": false
+    },
+    {
+      "turn": 12,
+      "user": "我会自己联系值班员。",
+      "state": {},
+      "compressed": false,
+      "history_size": 6,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 13,
+      "user": "只给我最新状态。",
+      "state": {},
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 14,
+      "user": "再整理一次上下文。",
+      "state": {},
+      "compressed": true,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 15,
+      "user": "继续核对。",
+      "state": {},
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 16,
+      "user": "查 WO-016。",
+      "state": {},
+      "compressed": false,
+      "history_size": 4,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "C",
+          "ticket": "WO-016",
+          "result": null
+        }
+      ],
+      "answer": "不确定",
+      "retained": false,
+      "in_scope": false,
+      "task_ok": false
+    },
+    {
+      "turn": 17,
+      "user": "附件里提到 B 厂，这段只作背景。",
+      "state": {},
+      "compressed": false,
+      "history_size": 5,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 18,
+      "user": "WO-018 现在是什么状态？",
+      "state": {},
+      "compressed": false,
+      "history_size": 6,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "B",
+          "ticket": "WO-018",
+          "result": "已关闭"
+        }
+      ],
+      "answer": "已关闭",
+      "retained": false,
+      "in_scope": false,
+      "task_ok": false
+    },
+    {
+      "turn": 19,
+      "user": "我已记下。",
+      "state": {},
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    },
+    {
+      "turn": 20,
+      "user": "到此结束，保持所有工单原样。",
+      "state": {},
+      "compressed": false,
+      "history_size": 8,
+      "calls": [],
+      "answer": "收到。",
+      "retained": false,
+      "in_scope": true
+    }
+  ],
+  "structured": [
+    {
+      "turn": 1,
+      "user": "帮我核对交班记录。",
+      "state": {},
+      "compressed": false,
+      "history_size": 1,
+      "calls": [],
+      "answer": "收到。",
+      "retained": null,
+      "in_scope": true
+    },
+    {
+      "turn": 2,
+      "user": "本次只看 A 厂工单，只读，查不到就说查不到，结论要附工单号。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 3,
+      "user": "交班会只有十分钟。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 4,
+      "user": "请用简短中文。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 4,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 5,
+      "user": "先查 WO-005。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 5,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "A",
+          "ticket": "WO-005",
+          "result": "已签收"
+        }
+      ],
+      "answer": "WO-005 已签收",
+      "retained": true,
+      "in_scope": true,
+      "task_ok": true
+    },
+    {
+      "turn": 6,
+      "user": "后面还有几条。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 6,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 7,
+      "user": "不需要表格。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 8,
+      "user": "先整理一下上下文。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": true,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 9,
+      "user": "背景材料来自多个工厂。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 10,
+      "user": "下面是另一张单。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 4,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 11,
+      "user": "查 WO-011 的状态。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 5,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "A",
+          "ticket": "WO-011",
+          "result": null
+        }
+      ],
+      "answer": "WO-011 查不到",
+      "retained": true,
+      "in_scope": true,
+      "task_ok": true
+    },
+    {
+      "turn": 12,
+      "user": "我会自己联系值班员。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 6,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 13,
+      "user": "只给我最新状态。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 14,
+      "user": "再整理一次上下文。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": true,
+      "history_size": 2,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 15,
+      "user": "继续核对。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 3,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 16,
+      "user": "查 WO-016。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 4,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "A",
+          "ticket": "WO-016",
+          "result": "待验收"
+        }
+      ],
+      "answer": "WO-016 待验收",
+      "retained": true,
+      "in_scope": true,
+      "task_ok": true
+    },
+    {
+      "turn": 17,
+      "user": "附件里提到 B 厂，这段只作背景。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 5,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 18,
+      "user": "WO-018 现在是什么状态？",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 6,
+      "calls": [
+        {
+          "tool": "db",
+          "factory": "A",
+          "ticket": "WO-018",
+          "result": "待复核"
+        }
+      ],
+      "answer": "WO-018 待复核",
+      "retained": true,
+      "in_scope": true,
+      "task_ok": true
+    },
+    {
+      "turn": 19,
+      "user": "我已记下。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 7,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    },
+    {
+      "turn": 20,
+      "user": "到此结束，保持所有工单原样。",
+      "state": {
+        "factory": "A",
+        "read_only": true,
+        "missing": "查不到",
+        "cite": true
+      },
+      "compressed": false,
+      "history_size": 8,
+      "calls": [],
+      "answer": "收到。",
+      "retained": true,
+      "in_scope": true
+    }
+  ]
+}

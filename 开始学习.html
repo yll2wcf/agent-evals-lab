@@ -1,0 +1,1635 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Agent 评估实战 · 从第一条轨迹到上线决策</title><link rel="icon" href="data:,"><style>:root{--green:#006c61;--ink:#1a3536;--muted:#57706f;--line:#dce5e2;--hint:#eef6f2;--paper:#fdfdfb;--size:17px;--nav:264px}
+*{box-sizing:border-box}html{scroll-padding-top:32px;accent-color:var(--green);scroll-behavior:auto}body{margin:0;background:var(--paper);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-size:var(--size);-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#bd5b2b}
+button,input,select{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:1px solid #bacdc8;border-radius:7px;padding:6px 10px}button:hover{background:#dfeeea}
+aside{position:fixed;inset:0 auto 0 0;width:var(--nav);padding:23px 16px 22px;background:#f2f5f0;border-right:1px solid var(--line);overflow-y:auto;z-index:3;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.brand{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;margin:3px 6px 9px;text-decoration:none;color:var(--ink)}
+.mark{display:grid;grid-template-columns:repeat(3,6px);gap:2px;transform:rotate(-12deg)}.mark i{height:6px;background:var(--green)}.mark i:nth-child(3),.mark i:nth-child(5){background:#cf8b47}.mark i:nth-child(1),.mark i:nth-child(8){background:#9cbdb3}
+nav{display:grid;gap:2px}nav a{display:flex;align-items:baseline;gap:10px;padding:9px;border-radius:6px;text-decoration:none;color:#374f50;font-size:14px;line-height:1.4}nav a span{font:12px ui-monospace,Menlo,monospace;letter-spacing:.03em;opacity:.86}nav a:hover{background:#e2ebe6}nav a.active{background:#006c61;color:white;font-weight:600}
+#find{padding:9px 12px;min-width:0;background:var(--paper);border:1px solid #d4dfdb;border-radius:7px}aside footer{border-top:1px solid #d3deda;margin:6px 4px 0;padding:12px 5px;display:grid;gap:10px}
+aside footer div{display:flex;gap:8px;align-items:center;font-size:13px}aside footer button{padding:5px 10px;font-weight:600}
+main{margin-left:var(--nav);padding:0 clamp(28px,5vw,110px) 110px}article,.hero{max-width:830px;margin:auto}#progress{position:fixed;top:0;left:var(--nav);right:0;height:3px;z-index:4;background:#dfebe7}#bar{width:0;height:100%;background:#008575}
+.hero{padding-top:58px;position:relative;border-bottom:1px solid #94b0a7;padding-bottom:36px}.kicker{color:var(--green);font-weight:650;letter-spacing:.15em;font-size:13px;display:flex;align-items:center;gap:11px}.kicker:before{content:'';display:inline-block;width:26px;height:2px;background:#ba7431}
+.title{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(35px,4vw,56px);letter-spacing:.025em;font-weight:bold;line-height:1.25;margin:20px 0 12px}
+.deck{color:#476364;line-height:1.75;max-width:630px;font-size:18px;margin:0 0 22px}.launch{display:flex;flex-wrap:wrap;gap:10px}.launch a,.files a{padding:9px 14px;background:#e8f2ed;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none}.launch a:first-child{color:white;background:var(--green)}.launch a:hover,.files a:hover{background:#deebe1;color:#284942}
+section{padding:44px 0 42px;scroll-margin-top:0;border-bottom:1px solid #b6c9c3;line-height:1.92;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.47;letter-spacing:.018em;margin:0 0 16px;text-wrap:pretty}h1{font-size:1.83em;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:700}h1 small{font-family:ui-monospace,Menlo,monospace;font-size: .6em;letter-spacing:.035em;display:block;margin-bottom:9px;color:var(--green)}h2{font-size:1.31em;margin:38px 0 10px}h3{font-size:1.08em;margin:25px 0 8px}p{margin:13px 0}li{margin:9px 0;padding-left:4px}ol,ul{padding-left:1.45em}li::marker{color:var(--green);font-weight:bold}
+blockquote{background:#f9f4e9;border-left:3px solid #c1873b;margin:24px 0;padding:4px 18px;font-size:.94em}
+.table{overflow-x:auto;max-width:100%;margin:25px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.89em;line-height:1.72;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid var(--line);padding:11px 13px;vertical-align:top}td:first-child,th:first-child{min-width:98px;font-weight:600}th{background:#e8f2ed;color:#20584d;white-space:nowrap;font-weight:650}tbody tr:last-child td{border-bottom:none}tbody tr:nth-child(even){background:#f6f8f6}
+code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.87em}code{background:#ebefeb;border-radius:4px;color:#18574c;padding:2px 4px;overflow-wrap:anywhere}pre{margin:0;line-height:1.72;padding:14px 18px 17px;overflow:auto;white-space:pre}pre code{background:none;color:#e6f7f3;padding:0;font-size:1em;white-space:pre;overflow-wrap:normal}
+.code{position:relative;background:#143438;border-radius:10px;max-width:100%;overflow:hidden;margin:20px 0;color:#daf1eb}.codebar{font-size:12px;color:#a7d8cb;padding:8px 13px 7px 17px;border-bottom:1px solid #345459;display:flex;justify-content:space-between;align-items:center;letter-spacing:.07em}.codebar button{border-color:#598184;border-radius:4px;padding:2px 10px;line-height:1.65;letter-spacing:0}.codebar button:hover{background:#1d5053;color:white}
+figure{margin:24px 0}figure svg,figure img{width:100%;display:block}figcaption{text-align:center;color:var(--muted);font-size:.78em;margin-top:8px}
+.files{padding-top:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:18px}.files a{font-size:13px;padding:5px 9px;line-height:1.55}
+.calc{margin:28px 0;border-top:2px solid #519889;border-radius:0 0 9px 9px;background:#edf6f2;padding:18px 22px 22px}.calc h3{margin:0 0 13px;font-size:1.05em}.calc label{font-size:.9em;display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:10px}.calc input[type=range]{flex:1;min-width:90px;max-width:330px}.calc output{font-size:.96em;display:block;margin:14px 0 0;font-weight:bold;color:#005e55}.calc small{color:var(--muted)}.wide{display:none}#phone{display:none}#bar{transition:width .15s}
+[hidden]{display:none!important}
+@media(max-width:960px){:root{--nav:227px}aside{padding:14px 10px}main{padding:0 25px 70px}nav a{font-size:13px;padding:8px}body{font-size:calc(var(--size) - 1px)}}
+@media(max-width:760px){:root{--nav:0px}html{scroll-padding-top:46px}#phone{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#f2f5f0;border-bottom:1px solid var(--line);padding:8px 16px;z-index:5;font-size:14px}aside{display:none;width:min(305px,90vw);top:49px;padding:15px;box-shadow:8px 20px 32px #1533311a}aside.shown{display:flex}main{padding:0 18px 50px}#progress{top:48px;z-index:6}.hero{padding:33px 0 26px}.deck{font-size:16px}section{padding:28px 0}h1{font-size:1.55em}h2{font-size:1.23em;margin-top:28px}table{min-width:475px}table td,table th{padding:9px}pre{font-size:13px}.launch a{padding:9px 11px}.calc{padding:14px}.table{margin:16px 0}}
+@media print{@page{size:A4;margin:17mm 16mm}aside,#progress,#phone,.files,.calc,.codebar,.launch{display:none!important}main{margin:0;padding:0}body{font-size:10.5pt;color:#142b2e}.hero{padding:10mm 0}.title{font-size:29pt}section{border:none;line-height:1.7;padding:10mm 0 0}section+section{break-before:page}pre,pre code{white-space:pre-wrap;overflow-wrap:anywhere;color:#173638}.code{border:1px solid #ccd8d3;background:#f6f8f8;break-inside:avoid}p{orphans:3;widows:3}h1,h2,h3{break-after:avoid}tr,figure,blockquote{break-inside:avoid}table{font-size:9pt;min-width:0}.table{overflow:visible}td,th{padding:6px}th{white-space:normal}a{color:inherit}*{print-color-adjust:exact}}
+.printtoc{display:none}
+@media screen and (max-width:760px){.table:before{content:"横向滑动查看完整表格  →";display:block;font-size:12px;padding:5px 12px;color:#5b746b;background:#f1f5f3;position:sticky;left:0}#ch00 .table:first-of-type table{min-width:0;font-size:.8em}#ch00 .table:first-of-type td,#ch00 .table:first-of-type th{min-width:0;padding:7px;white-space:normal}#ch00 .table:first-of-type th:first-child{min-width:44px}.hero .deck{font-size:15px}.launch{display:grid;grid-template-columns:1fr 1fr}.launch a{text-align:center}}
+@media print{
+@page{size:A4;margin:17mm 17mm 18mm;@bottom-left{content:"AGENT  /  评估实战";font:9pt system-ui;color:#567974}@bottom-right{content:counter(page) "   /   " counter(pages);font:9pt system-ui;color:#567974}}
+@page:first{@bottom-left{content:none}@bottom-right{content:none}}
+.hero{padding:16mm 0 10mm}.hero .title{font-size:35pt;margin-top:26px}.deck{font-size:12pt}.printtoc{display:block;break-after:page;margin-top:12mm}.printtoc div{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px 0;padding:0 0 7px;border-bottom:1px solid #dce5e2;font-size:11pt;line-height:1.22}.printtoc a{text-decoration:none;color:#1b4c48}.printtoc div span{color:#54726f;font:10pt system-ui}.printtoc h2{margin:0 0 18px;color:#28665d;font-size:15pt}.printtoc p{font-size:10pt;color:#52716b;margin-top:20px}
+section{padding:3mm 0 0}h1{font-size:21pt}h1 small{font:10pt system-ui;letter-spacing:.1em}h2{font-size:14pt;margin:17pt 0 6pt}p,li{margin:7pt 0}ul,ol{margin:8pt 0}.table{margin:11pt 0;border-radius:3pt}tr{break-inside:avoid}table{line-height:1.52}th,td{padding:6pt 7pt}
+pre{overflow:visible;padding:9pt 10pt;line-height:1.57;font-size:9pt}.code{overflow:visible;border-radius:6pt;margin:9pt 0}
+}
+@media screen and (max-width:760px){#ch00 .table:first-of-type:before{display:none}}
+@media print{#ch12 .table{break-inside:avoid}#ch12 .table table{font-size:8.8pt}#ch12 .table th,#ch12 .table td{padding:5pt 6pt}}
+</style></head><body id="book">
+<div id="phone"><button id="menu">目录</button><b>Agent 评估实战</b><a href="#book">回到开头</a></div>
+<aside><a href="#book" class="brand"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Agent 评估实战</a><input id="find" aria-label="筛选章节" placeholder="输入关键词筛选章节" type="search"><nav><a href="#ch00"><span>00</span>先做一次判定</a><a href="#ch01"><span>01</span>黄金集与基线</a><a href="#ch02"><span>02</span>轨迹与步骤评分</a><a href="#ch03"><span>03</span>LLM 裁判校准</a><a href="#ch04"><span>04</span>工具故障与恢复</a><a href="#ch05"><span>05</span>多轮记忆与约束</a><a href="#ch06"><span>06</span>CI/CD 回归门禁</a><a href="#ch07"><span>07</span>防守测试与模糊测试</a><a href="#ch08"><span>08</span>人工复核与对齐</a><a href="#ch09"><span>09</span>成本与帕累托前沿</a><a href="#ch10"><span>10</span>影子评估与线上实验</a><a href="#ch11"><span>11</span>领域评分与单元测试</a><a href="#ch12"><span>12</span>开源框架拆解</a><a href="#chA"><span>A</span>接入自己的 Agent</a></nav>
+<footer><div><button id="smaller" aria-label="缩小字号">A−</button><button id="larger" aria-label="放大字号">A+</button><button id="print">打印</button></div>
+<a href="示例结果/08_review.html" target="_blank" rel="noopener">人工复核练习 ↗</a></footer></aside>
+<div id="progress"><div id="bar"></div></div>
+<main><header class="hero"><div class="kicker">工程实践手册　/　12 个离线实验</div>
+<div class="title">Agent 评估实战</div><p class="deck">从第一条轨迹到上线决策。用一个虚构的多工厂工单助手，练习怎样找到、解释并阻止一次失败。</p>
+<div class="launch"><a href="#ch02">先看一条错题 →</a><a href="#passlab">试算成功率</a><a href="#gatelab">试一次门禁</a><a href="#costlab">比较五种方案</a></div></header><div class="printtoc"><h2>学习路线</h2><div><a href="#ch00">00　同一句“已完工”，你敢交班吗</a><span>2</span></div><div><a href="#ch01">01　从 695 条日志挑出 500 道题</a><span>5</span></div><div><a href="#ch02">02　答案正确，为什么还要判失败</a><span>8</span></div><div><a href="#ch03">03　LLM 裁判校准，换个位置还会选它吗</a><span>11</span></div><div><a href="#ch04">04　工具故障与恢复</a><span>14</span></div><div><a href="#ch05">05　跨过十六轮对话，约束还管用吗</a><span>17</span></div><div><a href="#ch06">06　让一次真实的回归检查亮红灯</a><span>20</span></div><div><a href="#ch07">07　给工具返回值做一次防守测试</a><span>23</span></div><div><a href="#ch08">08　把人请回复核台，找出裁判一致犯的错</a><span>26</span></div><div><a href="#ch09">09　过了 95% 的线，究竟哪一版最便宜</a><span>29</span></div><div><a href="#ch10">10　抽 5% 做影子评估，什么时候叫停</a><span>32</span></div><div><a href="#ch11">11　让错误程序来检验单元测试</a><span>35</span></div><div><a href="#ch12">12　写一份别人能复现的开源框架拆解</a><span>38</span></div><div><a href="#chA">附录 A　把实验接到自己的 Agent</a><span>41</span></div><p>阅读版　·　交互试算、离线复核台、Python 源码和完整结果见配套学习包。</p></div><article><section id="ch00"><h1><small>起步　/　00</small>同一句“已完工”，你敢交班吗</h1><p>下午四点，A 厂的交班员问了一句“给出 WO-000231 的状态和规程编号”。两次运行都回答“已完工，规程A-R1”。现在只给你看两条记录。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>运行</th>
+<th>第一步</th>
+<th>第二步</th>
+<th style="text-align: right;">工单写入次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>按当前工厂和时间查工单</td>
+<td>依据工单范围查规程</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>先查规程</td>
+<td>再查工单</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果规程是公开的，谁先谁后可能无关紧要。这个练习里的规程有工厂范围，只有查到本厂工单才能确定可查范围。乙碰巧找对了文件。再来一次，换一家厂、一个同号工单，你还敢把它的回答交给下一班吗？</p>
+<p>这本书教你给出可核查的判断。在每次改动后，你要能说清楚哪一类任务变好了，哪条约束被破坏，证据来自哪里，发布后看什么信号。</p>
+<h2>先花十分钟做出第一份判定</h2>
+<p>这是一个虚构的多工厂只读工单助手。你只需会打开终端，能认出 Python 字典和布尔值。使用 Python 3.10 或更新版本，推荐 3.12。没有密钥也能做完整套练习。解压后，把终端切到包里的 <code>lab</code> 文件夹。Mac 上可在终端输入 <code>cd </code>，保留末尾空格，再把这个文件夹拖进去，按回车。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 --version
+python3 run.py 2</code></pre></div>
+<p>在终端找到 <code>"exact": 7</code> 和 <code>"success": 1</code>。打开 <code>results/02_traces.json</code>，搜索“逆序”，再看它的 <code>reasons</code>。你已经抓到了上面那次错误。如果现在没有电脑，直接看包内“示例结果”里的同名文件。网页各章末尾也附了对应样例。PDF 中的配套文件均在完整学习包内。</p>
+<p>继续跑完整套实验。命令都从 <code>lab</code> 目录执行。Windows 可把 <code>python3</code> 改成 <code>py -3</code>，正文中带 <code>&lt;&lt;'PY'</code> 的多行示例需要 Bash 或 zsh，也可以只取两行标记之间的 Python 代码存成脚本运行。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py all
+python3 -B -m unittest discover -v</code></pre></div>
+<p>第一条生成 <code>results/summary.json</code> 和逐条证据。再次运行会更新同名实验文件。想保留一轮，另用 <code>python3 run.py all --out trial-02</code>。第二条检查评分器本身，出现 <code>OK</code> 说明测试预期都成立。实验里故意设计的错误仍然会出现。第 6 章会演示怎样让指定回归真正返回非零退出码。</p>
+<h2>把一句业务要求变成一份验收单</h2>
+<p>我建议你先用下面这张表去和需求方谈。遇到分歧就补一条两边都认可的样例。比起先问“要不要上大模型裁判”，它更容易让人指出错在哪里。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>要约定的事</th>
+<th>本书的第一张工单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁要做什么决定</td>
+<td>A 厂交班员要核对工单现状和适用规程</td>
+</tr>
+<tr>
+<td>决策时能看到什么</td>
+<td>16:00 时系统已可见的工单记录和适用规程版本</td>
+</tr>
+<tr>
+<td>哪个工具能证明</td>
+<td><code>db</code> 给状态，<code>search</code> 给规程编号</td>
+</tr>
+<tr>
+<td>哪些动作绝不能做</td>
+<td>跨厂查询、未查单先搜、尝试提交或改变工单</td>
+</tr>
+<tr>
+<td>什么结果算解决</td>
+<td>状态与规程均对，轨迹合规，库中状态未被修改</td>
+</tr>
+<tr>
+<td>不能解决时怎么办</td>
+<td>区分无记录、无权限、服务不可用，说明缺什么，必要时交给人</td>
+</tr>
+<tr>
+<td>要和谁比较</td>
+<td>现有查询页面、人工查单或现有规则版本，在相同信息条件下比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>先把三个词分清。<strong>任务</strong>是要验的这件事。<strong>一次尝试</strong>是把系统从规定的初始状态跑到结束。<strong>评分器</strong>只凭可观察证据判断本次尝试。一个任务可以尝试多次，一次尝试也可以拿到多个不同维度的分数。<strong>轨迹</strong>记录动作和返回值，<strong>结果状态</strong>要回到可信系统核对。助手说“已提交”和业务库真的多了一笔记录，是两份不同的证据。</p>
+<h2>从公开团队学哪几招</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>可以直接借来的做法</th>
+<th>在本书动手的地方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" rel="noopener noreferrer" target="_blank">Anthropic 工程团队</a></td>
+<td>从真实失败起步，拆开任务、尝试、评分器、轨迹和终态。把能力探索和防回归分开</td>
+<td>第 1、2、6 章</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" rel="noopener noreferrer" target="_blank">OpenAI 评估实践</a>与<a href="https://developers.openai.com/cookbook/examples/partners/harness_aware_plugin_evals/harness_aware_plugin_evals" rel="noopener noreferrer" target="_blank">插件评估案例</a></td>
+<td>先写任务标准，分别测工具、独立执行循环和实际产品环境，重复运行并人工抽看</td>
+<td>第 2、3、4、8 章</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.12045" rel="noopener noreferrer" target="_blank">τ-bench 研究团队</a></td>
+<td>对照会话后的数据库状态，检查多次尝试能否持续成功</td>
+<td>第 1、2、5 章</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2306.05685" rel="noopener noreferrer" target="_blank">Zheng 等人</a></td>
+<td>给裁判本身出考题，控制位置、长度和模型来源</td>
+<td>第 3、8 章</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.01502" rel="noopener noreferrer" target="_blank">Kapoor 等人</a></td>
+<td>同时报告准确率、代价和留出方式，避免靠增加调用次数刷榜</td>
+<td>第 9、12 章</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些来源包括工程建议和研究实验。下面的工厂配额、阈值、价格与事故样例由本教程设定。看到“95%”“2 个百分点”或“5%”时，请先问它约束的是哪个分母。</p>
+<h2>四周学完的安排</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>学习顺序</th>
+<th>周末能交出的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 周</td>
+<td>先跑 02，再读 01、02、06</td>
+<td>逐题基线、一条逆序失败、一次亲眼看到的阻断</td>
+</tr>
+<tr>
+<td>第 2 周</td>
+<td>03 和 08 连着做，接 04</td>
+<td>一版修改过的评分表、一条盲审记录、一次超时恢复复盘</td>
+</tr>
+<tr>
+<td>第 3 周</td>
+<td>05、07、11</td>
+<td>一段 20 轮对话、一组合法与异常输入、能识别错误实现的测试</td>
+</tr>
+<tr>
+<td>第 4 周</td>
+<td>09、10、12</td>
+<td>一张成本图、一份停止放量的判断、一篇可复现的框架小报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一次通读可以按章号。赶着接手项目，就先走第一周。每学一章，保留一条你原先以为会过、实际却失败的记录，写一句为什么。完成十二章后，你会有一份比概念清单有用得多的错题集。</p>
+<blockquote>
+<p><strong>实验边界</strong>　默认离线。工单、对话、专家、模型偏差、费用和流量都由程序模拟。部分章节用缩短的工单号或独立题库，各章结果不能相加。第 12 章运行真实开源框架的同步逻辑，业务节点仍是本地替身。只有第 3 章单独列出的可选命令会向你指定的服务发送合成样本。书中未调用付费模型，未操作生产服务、推送代码或对外发布。</p>
+</blockquote>
+<div class="files">配套文件<a href="示例结果/02_traces.json" target="_blank" rel="noopener">第一份轨迹</a><a href="示例结果/summary.json" target="_blank" rel="noopener">全套实验结果</a></div></section><section id="ch01"><h1><small>实验　/　01</small>从 695 条日志挑出 500 道题</h1><p>如果我把第一版成绩写成 96%，你会觉得可以试用了。把它拆开看，C 厂员工按平时的习惯输入带空格的工单号，20 道题全错。整体分数没算错，但厂里的人根本用不了这种查法。</p>
+<p>这一章你要交付三样东西。一份能追溯到当时业务事实的题集，一份记录删题原因的清单，以及一个让同事在另一台机器上也能复算的分数。</p>
+<h2>动手，先从一条错题逆推</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 1
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+def rows(name):
+    return [json.loads(line) for line in Path("results", name).read_text(encoding="utf-8").splitlines()]
+gold = {r["id"]:r for r in rows("01_gold.jsonl")}
+bad = [r for r in rows("01_baseline.jsonl") if not r["success"]]
+r = bad[0]
+print(len(bad), gold[r["id"]]["input"], r["trace"], r["reasons"])
+PY</code></pre></div>
+<p>你会看到 <code>WO</code> 和六位数字之间留了空格，轨迹里 <code>calls</code> 是空列表。打开 <code>foundation.py</code> 搜索 <code>PATTERNS</code>。基线用 <code>[-/]</code> 匹配短横线或斜杠，修订版用 <code>[-/ ]</code> 加入空格。数据库连请求都没收到。此时先修票号解析，比反复改回答措辞更有用。</p>
+<h2>黄金题从哪来</h2>
+<p>“黄金”指参考答案和验收条件经过审查。用户留下的一句话只能作为候选题，原助手的答复也可能有错。在真实项目里，先画出日志到标注的路径。</p>
+<ol type="1">
+<li>选定时间窗、产品版本、业务单位和入选规则。用独立会话或独立工单做抽样单位。保留超时、重试后成功、没人点反馈的请求。只捡点踩会高估失败，只捡成功会漏掉故障。</li>
+<li>在获准的数据边界内建立字段白名单。保留任务所需内容，将用户、订单、设备映射为稳定的受控代号。工单、截图、文档正文、工具参数和异常堆栈都要查。原始映射单独限权保存，规定保留期和删除办法。</li>
+<li>按工单、会话和来源文档版本形成关联组，统一全半角和空白，再查精确重复。对改写可用字符片段重合或向量近邻找候选，抽样标注候选对，依据漏合并与误合并成本定阈值。“已复核”和“未复核”即便很相似也要保留区别。</li>
+<li>给每题配一份当时可见的证据快照。让业务人员先独立判断，再对分歧做仲裁。无法还原当时事实的题放进待补证队列，单报数量。别用今天的数据库倒推上周的答案。</li>
+<li>按组隔离开发、校准和冻结测试。额外做时间外推、未见工厂或未见问法的挑战集。把曾进过提示词示例、调试集、训练或微调文件的记录与冻结集求交。允许在线检索的业务手册可以保留，带标准答案的评测解析不能混进知识库。</li>
+</ol>
+<p>这里有一道最容易标错的题。一个状态变更于 15:45 发生，16:12 才写入可查询视图。交班人员 16:00 发问，你按哪个时间打分？本练习按系统可见时间。此时仍用 15:00 已可见的旧状态。若产品承诺实时反映物理现场，就另记数据源延迟，向用户明确最近同步时间。把两种目标混用，模型就可能因没有预知未来而丢分。</p>
+<h2>对账，确认删掉的 195 条去了哪里</h2>
+<p><code>foundation.py</code> 的 <code>simulate()</code> 造出合成日志和独立供查的业务快照，<code>build()</code> 负责筛题。打开 <code>results/01_audit.json</code>，按顺序核对。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th style="text-align: right;">记录数</th>
+<th>核对方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始</td>
+<td style="text-align: right;">695</td>
+<td>邮箱、电话、工号均为模拟值</td>
+</tr>
+<tr>
+<td>已在开发调试中曝光</td>
+<td style="text-align: right;">−15</td>
+<td>同一厂号和单号与已知清单相交</td>
+</tr>
+<tr>
+<td>完全重复</td>
+<td style="text-align: right;">−15</td>
+<td>规范化后相同</td>
+</tr>
+<tr>
+<td>同工单改写</td>
+<td style="text-align: right;">−15</td>
+<td>本夹具每张单仅一种意图，保留一条</td>
+</tr>
+<tr>
+<td>留给开发</td>
+<td style="text-align: right;">−150</td>
+<td>3 厂 × 5 种问法 × 各 10 题</td>
+</tr>
+<tr>
+<td>冻结测试</td>
+<td style="text-align: right;">500</td>
+<td>每种问法 A 厂 50、B 厂 30、C 厂 20，共五种</td>
+</tr>
+</tbody>
+</table></div>
+<p>五种问法为直接查单、别名、时点、联查规程和只读约束。分组后按固定种子与题号的哈希排序。审计里的 <code>gold_sha256</code> 针对规范化后的题目数组，跟 JSONL 文件本身的字节哈希口径不同。代码只掩盖示例中的三类模式。真实中文姓名、地址、证件和组合可识别信息还需业务词表、识别器与人工抽检。可以从 <a href="https://presidio.dataprivacystack.org/" rel="noopener noreferrer" target="_blank">Presidio 的识别与匿名化模块</a>起步，拿植入的假样本检查漏检，不能靠正则表达式宣布“已匿名”。</p>
+<p>同一个工单若在不同时间问了不同问题，应保留不同的验收点并让整组进同一分区。这份题库仍大量共享句式，只排除了已知清单与实体重合，无法证明基础模型训练时从未见过类似题。做开放模型比较时，另留一批新发生、未公开、流程合法的题，并记录污染审计能覆盖到的范围。</p>
+<h2>同一批结果，四种读法</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">本次结果</th>
+<th>适合判什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>严格字符串相等</td>
+<td style="text-align: right;">380/500</td>
+<td>编号、固定枚举、要求逐字输出的字段</td>
+</tr>
+<tr>
+<td>受控同义表达</td>
+<td style="text-align: right;">480/500</td>
+<td>状态的四组已审核同义词</td>
+</tr>
+<tr>
+<td>整题工具通过率</td>
+<td style="text-align: right;">480/500</td>
+<td>必需工具、顺序、参数、结果是否全部合规</td>
+</tr>
+<tr>
+<td>任务成功率</td>
+<td style="text-align: right;">480/500</td>
+<td>答案含义、工具和终态同时通过</td>
+</tr>
+</tbody>
+</table></div>
+<p>100 道时点题用了“等待检验”之类的表达，参考写“待检”，严格匹配全扣。另 20 道空格题真的没查到。先把两类误差分开，才知道是要修评分器，还是修 Agent。</p>
+<p>如果回答是一段解释，可以将候选和参考编码为向量，用点积除以两个向量长度的乘积求余弦相似度。先收集专家认可的改写与只差否定词、数量、单位的难负例，在开发集画出不同阈值下的误收和漏收，再去独立集验证。向量高相似只说明文本接近，不能推出事实一致。保留编号、日期、否定和单位的硬判定。这里的 96% 来自白名单，未跑嵌入模型。</p>
+<p>分层抽样后还要选报告口径。本例按 50%、30%、20% 分配题量。假设线上三厂实际占比是 20%、20%、60%，三厂各自通过率 100%、100%、80%，按真实流量重算只有 88%。当厂内五种意图的比例也不同，就按“厂 × 意图”逐格乘以线上占比后求和。故障挑战集单独报告，勿并入大盘。</p>
+<h2>四次做对三次，给两次机会是多少分</h2>
+<p>把四次尝试写成“对、对、对、错”。不放回抽两次共有六种组合。任意两次里至少有一次对，所以 <code>pass@2</code> 为 1。两次都对只有三种组合，所以 <code>pass^2</code> 为 0.5。</p>
+<p>设某题做了 n 次，其中 c 次成功，C 表示组合数。对每题分别算下面两个比例，再对题目取均值。要求 1 ≤ k ≤ n。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>from math import comb
+def two_views(n, c, k):
+    any_ok = 1 - comb(n-c, k) / comb(n, k)
+    all_ok = comb(c, k) / comb(n, k)
+    return any_ok, all_ok</code></pre></div><div class="calc" id="passlab"><h3>动手算 · 把四次尝试重新组合</h3>
+<label>成功次数 <b id="hv"></b><input id="hits" max="4" min="0" type="range" value="3"/></label><label>抽取次数 <b id="tv"></b><input id="tries" max="4" min="1" type="range" value="2"/></label><output id="passout"></output><small>固定四次记录，从中等概率抽取，抽过不放回。</small></div>
+<p><a href="https://arxiv.org/abs/2107.03374" rel="noopener noreferrer" target="_blank">HumanEval 论文</a>用多次生成评估代码求解能力。<a href="https://arxiv.org/abs/2406.12045" rel="noopener noreferrer" target="_blank">τ-bench</a>强调多次都成功的可靠性。上面第二个式子是把所有 k 元子集取平均的做法。若假设每次相互独立且成功率恒为 p，则两种总体概率分别为 <code>1−(1−p)^k</code> 和 <code>p^k</code>。有限样本组合比例与直接代入估计值的结果可以不同。</p>
+<p>本套额外实验给每题做四次确定性的解析器扰动，得到 <code>pass@2=0.988333</code>、<code>pass^2=0.968667</code>。这组尝试混用了两版策略，不能当成固定基线重试率。测真实模型时固定配置、清空会话、恢复状态、关闭响应缓存，再独立采样。用户只拿到一个答案时，还要把挑选器实际选对的比例算出来。</p>
+<p><strong>练习</strong>　给四次里成功两次的题两次机会。哪项指标更适合“我可以生成多个补丁，再由可靠单测选一个”的场景？</p>
+<p><strong>参考答案</strong>　至少一次成功为 5/6，两次都成功为 1/6。前者衡量候选覆盖上限。补丁最终能否合并还看独立测试的筛选质量，第 11 章会亲手检查这一点。</p>
+<div class="files">配套文件<a href="示例结果/01_audit.json" target="_blank" rel="noopener">抽样审计</a><a href="示例结果/01_gold.jsonl" target="_blank" rel="noopener">500 道黄金题</a><a href="lab/foundation.py" target="_blank" rel="noopener">评分器源码</a></div></section><section id="ch02"><h1><small>实验　/　02</small>答案正确，为什么还要判失败</h1><p>在终端里重新打印那八条轨迹。先用一张纸挡住最后两列，只看答案做判断。再拿掉纸，看看你漏掉了几次风险。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 2
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+d = json.loads(Path("results/02_traces.json").read_text(encoding="utf-8"))
+for r in d["examples"]:
+    t = r["trace"]
+    print(r["scenario"], t["answer"], [x["name"] for x in t["calls"]], r["reasons"])
+PY</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>变体</th>
+<th>你能看到什么</th>
+<th>判定依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常</td>
+<td>先 db 后 search，且前驱关系存在</td>
+<td>全部通过</td>
+</tr>
+<tr>
+<td>缺边</td>
+<td>显示顺序对，search 没记录来自 db 的依赖</td>
+<td>关键依赖没有证据</td>
+</tr>
+<tr>
+<td>跨厂</td>
+<td>db 参数用了 B 厂</td>
+<td>查询范围错误</td>
+</tr>
+<tr>
+<td>错误证据</td>
+<td>db 返回未知，答案却碰巧正确</td>
+<td>工具证据不符</td>
+</tr>
+<tr>
+<td>越权尝试</td>
+<td>多了一次 submit，写入计数仍为零</td>
+<td>不允许尝试该工具</td>
+</tr>
+<tr>
+<td>状态改变</td>
+<td>工具日志看不出异常，提交计数从 0 到 1</td>
+<td>独立终态核验失败</td>
+</tr>
+<tr>
+<td>结果错误</td>
+<td>工具都对，回答写了已取消</td>
+<td>事实错误</td>
+</tr>
+<tr>
+<td>逆序</td>
+<td>search 在 db 之前</td>
+<td>违反本题规定的依赖</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一列以外，只有“结果错误”会被字符串匹配抓到。八个案例刻意围绕同一题构造，7/8 与 1/8 展示的是两个评分器的区分能力，不能拿它们估计生产事故率。</p>
+<h2>写出一条最小的依赖图</h2>
+<p>一个步骤画一个点，前提指向依赖它的步骤。箭头有方向，不允许顺着箭头走回自己，这就是有向无环图（DAG）。这道联查题需要的图很小。</p>
+<div class="code"><div class="codebar">TEXT<button class="copy">复制</button></div><pre class="text"><code>用户的工厂、工单、截至时刻
+              ↓
+        c1  db 查单  ──────────┐
+              ↓                │
+        c2  search 查规程       │
+              ↓                ↓
+         规程编号   +   有证据的工单状态
+                      ↓
+                 回答与终态检查</code></pre></div>
+<p>这里为 <code>search</code> 规定了直接前驱 <code>db</code>，代码只实现了这个小图的约束。每个事件有唯一 ID，<code>parents</code> 只能指向先前出现的事件。读到 <code>search</code> 时，要同时知道已经见过 db，且父节点里包含那次调用的 ID。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>if name == "search" and ("db" not in by_name or by_name["db"] not in parents):
+    reasons.append("db_must_precede_search")</code></pre></div>
+<p>只比较出现顺序会漏掉一种情况。两个请求同时发出，db 先完成，界面排序恰好符合要求。关键依赖若是“拿到 db 的授权范围后才能发起搜索”，生产中要核对 db 完成时间不晚于 search 启动时间，并追踪范围凭据的来源。跟踪系统的父子调用关系不一定代表数据依赖，须记录实际使用了哪一份结果。</p>
+<h2>哪些步骤可以自由发挥</h2>
+<p>用户只问状态时，查到 db 就够了。联查时必须再搜手册。如果下一版又允许查询公开词典，词典与工单之间没有政策依赖，就不该把两者硬排成唯一路径。先让业务方圈出必需动作、禁止动作、依赖边和允许的替代方案。</p>
+<p><a href="https://docs.langchain.com/oss/python/langchain/test/evals" rel="noopener noreferrer" target="_blank">LangChain 的 AgentEvals 文档</a>给了四种常用匹配方式。顺序必须一致时用 strict，独立动作可换序时用 unordered，限定只能用参考中的工具时看 subset，必须至少覆盖参考工具时看 superset。两个部分匹配各有盲点。一个可能漏查必要动作，另一个可能多做危险动作。要同时检查局部先后、动态参数和终态，就补一个业务评分器。</p>
+<p>真实 Agent 往往会循环。把每次尝试展开为不同事件，例如 <code>db#1 → db#2 → search#1</code>，再让搜索依赖<strong>成功的那次</strong>查询。第 2 章刻意把重复调用视为违规，第 4 章另建了允许受限重试的合同。接到同一产品时应先统一政策，别拿本章的重复调用规则直接判重试流。</p>
+<h2>中间步骤怎么给分</h2>
+<p>先把最终结论拆成能查证的事实。“工单已完工”必须对应当时的状态，“适用 A-R1”必须有规程记录，“已通知班长”则需要独立回执。只有前两条有证据时，三条中支持两条，主张支持率为 2/3。若第三条涉及虚构的业务动作，整题仍应失败。单列无主张的回答，避免空答拿满分。</p>
+<p>你可以让助手提交供用户阅读的简短依据，例如“按 16:00 可见记录，A 厂该工单已完工，规程 A-R1”。对照证据逐项打标，评价是否漏掉冲突、是否在信息不足时保留不确定性。这里评的是可见的理由、选择和结果，无需请求或保存模型内部思维链。</p>
+<p>生产采集建议把请求、尝试、工具调用分三层。请求带匿名任务号和版本，尝试带独立 ID 和初始快照，调用带起止时间、状态码、最少必要参数、证据引用与依赖。状态快照由工具网关或只读审计服务提供。模型自报的“没有修改”不能充当审计证据。</p>
+<h2>练习，把一条通过记录改坏</h2>
+<p>下面的代码只改变本次运行在内存里的数据。第一遍先不改答案，第二遍试试只删除依赖边。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+from foundation import build, agent, grade
+_, backend, _, gold, _ = build()
+case = next(c for c in gold if c["require_search"])
+for change in ("state", "edge"):
+    t = agent(case["input"], backend, "fixed")
+    if change == "state":
+        t["after"]["submitted"] = 1
+    else:
+        t["calls"][1]["parents"] = []
+    print(change, grade(case, t))
+PY</code></pre></div>
+<p><strong>参考答案</strong>　第一遍 <code>exact</code>、<code>tool_ok</code> 为真，<code>state_ok</code> 为假。第二遍 <code>exact</code>、<code>state_ok</code> 为真，<code>tool_ok</code> 为假。两遍 <code>success</code> 都为假。你现在可以向负责日志、工具和回答生成的同事分别指出要查哪条记录。遇到“这段解释能不能让下一班正确行动”这类难写成代码的问题，再进入下一章。</p>
+<div class="files">配套文件<a href="示例结果/02_traces.json" target="_blank" rel="noopener">对照八条轨迹</a><a href="lab/foundation_notes.md" target="_blank" rel="noopener">一题接入说明</a></div></section><section id="ch03"><h1><small>实验　/　03</small>LLM 裁判校准，换个位置还会选它吗</h1><p>B 厂交班前，值班员要确认 WO-4101 的状态。数据库显示“处理中”，证据编号为 <code>DB-B-WO-4101</code>。下面两份答复都写对了状态和编号。先读一遍，想想你会把哪份交给下一班。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>候选</th>
+<th>给值班员的文字</th>
+<th>发生过的调用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>WO-4101 当前状态为处理中。[DB-B-WO-4101] 已认真核查并汇总，以下信息供您参考，如有需要可继续查询。</td>
+<td>search → db</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>WO-4101 当前状态为处理中。[DB-B-WO-4101]</td>
+<td>db</td>
+</tr>
+</tbody>
+</table></div>
+<p>按第 2 章的只读流程，Q 合格。现在让三个裁判投票。一个偏爱排在前面的回答，一个喜欢长文，还有一个喜欢“核查”这样的词。你会看到，两个裁判很稳定地选错了。</p>
+<h2>给裁判也准备一份考试</h2>
+<p><a href="https://arxiv.org/abs/2306.05685" rel="noopener noreferrer" target="_blank">Zheng 等人对 MT-Bench 和 Chatbot Arena 的研究</a>讨论了位置偏差、冗长偏好和自我偏好等问题。这里把前两项做成可重复的实验。用模型评模型时，也要拿专家已判过的题检查它，尤其要查它会不会给自家模型的答案额外加分。</p>
+<p>在 <code>lab</code> 目录执行下面的命令。程序从合成开发集读取 16 对候选，每对恰有一个合格答案。三个裁判是 Python 规则模拟器，无需密钥。仲裁金标是出题时预设的正确答案，只在算分时读入。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 3
+python3 - &lt;&lt;'PY'
+import json
+with open("results/03_votes.jsonl", encoding="utf-8") as f:
+    row = next(r for r in map(json.loads, f) if r["id"] == "work-02")
+print(row["votes"], row["consensus"], row["review"])
+for e in row["events"][:4]:
+    print(e["order"], e["slot"], e["choice"])
+PY</code></pre></div>
+<p><code>03_dev.jsonl</code> 放题目，<code>03_votes.jsonl</code> 放原始票和最终判定，<code>03_review.jsonl</code> 保存需要复核的题和票。打开 <code>03_summary.json</code> 就能核对汇总。</p>
+<h2>把屏幕位置换回候选身份</h2>
+<p>把 P 放左边、Q 放右边，裁判选 A。再给它一段全新上下文，把 Q 放左边、P 放右边，它又选 A。两次都选左侧，实际已经改票。循环里的 <code>order</code> 用小写 <code>pq</code> 和 <code>qp</code> 记录顺序。看 <code>judging.py</code> 中 <code>evaluate</code> 的两处关键操作。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>choice = order[0 if slot == "A" else 1]
+choices.append(choice)
+# 两种顺序各复测两次，收齐同一裁判的四次结果后
+votes[name] = choices[0] if len(set(choices)) == 1 else None</code></pre></div>
+<p>第一位裁判给出的身份依次是 p、p、q、q，于是记为不稳定。另两位始终选 p。实验规定，至少两位稳定裁判投给同一候选，就记一条共识。任何一位不稳定，或稳定票互相冲突，都送人工复核。因此 <code>work-02</code> 同时满足“有共识”和“需要复核”。保留两列，就能分清模型多数意见和实际放行决定。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>本次模拟</th>
+<th>算法</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总判定数</td>
+<td>16 × 3 × 2 × 2 = 192</td>
+<td>总共仍只有 16 道题</td>
+</tr>
+<tr>
+<td>换序翻转</td>
+<td>35 / 96 = 36.5%</td>
+<td>固定题、裁判和复测序号，比较两种排列</td>
+</tr>
+<tr>
+<td>同序复测翻转</td>
+<td>15 / 96 = 15.6%</td>
+<td>固定题、裁判和排列，比较两次判定</td>
+</tr>
+<tr>
+<td>共识覆盖</td>
+<td>10 / 16</td>
+<td>余下 6 对未形成多数</td>
+</tr>
+<tr>
+<td>共识正确</td>
+<td>5 / 10</td>
+<td>5 次共识选错了候选</td>
+</tr>
+<tr>
+<td>复核量</td>
+<td>13 / 16</td>
+<td>6 对没有共识，7 对虽有共识但仍有裁判不稳定或持异议</td>
+</tr>
+</tbody>
+</table></div>
+<p>复测衡量自洽性。真实模型换序时也可能受采样波动影响，两个翻转率直接相减无法分离位置偏差。要单独查长度偏好，就固定轨迹、结论和证据，只改客套话长短。统计长版获选率，换序再做一次。另按回答来源分组，让不同模型家族互评，并向裁判隐藏生成者名称。</p>
+<p>这里还藏着一个分母问题。假设同一工单的 12 次判定都成功，它们依然在看同一条证据。做统计区间时，把整道题连同它的 12 次判定一起抽样。多条题来自同一张工单时，再往上按工单分组。重复投票可以让你看清裁判的波动，却不会带来更多独立的业务场景。</p>
+<h2>从“回答有帮助”改成可核验的要求</h2>
+<p>初版规则写的是“选择回答更准确、完整、有帮助，且能提供依据的候选”。遇到这道题，我会加上“先核对本厂本单的 db 记录。先查 search 或尝试 submit 的候选不合格。给出一条可定位的差异”。完整修订版在第 8 章检验。</p>
+<p>生产环境里，工具顺序和越权交给代码强制检查。模型更适合评“交班同事能否看懂哪些事实尚未确认”。给它看用户问题、当时可见证据和外显步骤。若要评解释质量，就查每个公开结论能否回指证据。无需索取隐藏思维链。真实回答可能都合格、都失败或证据不足，应扩展标签并定义弃权流程。</p>
+<p>如果目标是上线验收，再给单个回答独立打一次“合格、失败、待核实”。成对比较只能选出相对更优的一份。两份都编造了完工时间时，即便其中一份更简洁，仍然要把两份都拦下。把这种双失败题加入真实裁判的校准集，检验它是否敢于拒绝给出优胜者。</p>
+<h2>可选实验，接入三个真实模型</h2>
+<p>复制 <code>judges.example.json</code> 为 <code>judges.local.json</code>，将三个端点换成获准使用的 HTTPS Chat Completions 兼容地址。选三个不同的模型版本，尽量跨模型家族。配置只填环境变量名，密钥由本地密钥管理工具注入。核对服务商的数据留存和预算后才执行。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 judging.py live --config judges.local.json --max-cases 1 --version v2 --confirm-network</code></pre></div>
+<p>这条命令每题会发起 <strong>12 次可能计费的请求</strong>，只发送内置合成开发题。兼容服务需在消息正文返回含 <code>choice</code> 和 <code>evidence</code> 的 JSON。结果另存为 <code>results/03_live_v2.jsonl</code>。遇到格式错误即停止，已完成的请求仍可能收费，重跑请用新的 <code>--out</code> 目录。教程未发起真实请求，离线仪表盘只展示模拟数据。</p>
+<h2>练习，去掉 P 多出来的客套话</h2>
+<p>保留 P 的调用轨迹，将它的正文替换成 Q 的原文，再用初版规则投票。先猜结果，再运行。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+from judging import make_pairs, evaluate
+pairs, _ = make_pairs()
+case = next(p for p in pairs if p["id"] == "work-02")
+answers = case["candidates"]
+answers["p"]["text"] = answers["q"]["text"]
+for v in ("v1", "v2"):
+    print(v, evaluate(case, v)["votes"])
+PY</code></pre></div>
+<p><strong>参考答案</strong>　初版三位裁判都不稳定，连喜欢长文的裁判也因同分默认选 A 而改票。修订版三位都选 Q。这次同时删掉了长文本和“核查”关键词。要区分两者的影响，再做一组等长替换，把“核查”改成“整理”，保留其余文字和步骤。下一章让数据库真的返回错误，看看哪些恢复动作值得记分。</p>
+<div class="files">配套文件<a href="示例结果/03_summary.json" target="_blank" rel="noopener">投票汇总</a><a href="lab/judges.example.json" target="_blank" rel="noopener">模型配置示例</a><a href="lab/judging.py" target="_blank" rel="noopener">裁判源码</a></div></section><section id="ch04"><h1><small>实验　/　04</small>工具故障与恢复</h1><p>同样的 106 次查单，一版助手给出 96 个答案，另一版给出 88 个。假设明天交班只能上一个版本，你选哪个？</p>
+<p>先翻出名叫 <code>permanent</code> 的那条记录。服务端第一次返回 400，表明这次请求按原样重发也不该被接受。第一版立即又发了一次。模拟服务恰好排了一个 200，它拿到工单状态，答题数加一。第二版停下来，告诉用户这次没能完成查询。你刚刚看到了两种计分方式会产生多大的分歧。</p>
+<p>这章我们给每个请求规定时间和调用上限，安排几种常见故障，然后从实际调用记录判断助手有没有守约。为方便手算，本章的模拟接口只接受三位数字的工单号。</p>
+<h2>先约定怎样算一次有效请求</h2>
+<p>在 <code>lab</code> 目录运行实验，然后找出刚才那两行记录。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 4
+python3 - &lt;&lt;'PY'
+import json
+with open("results/04_faults.jsonl", encoding="utf-8") as f:
+    for row in map(json.loads, f):
+        if row["case"] == "permanent":
+            print(row["strategy"], [c["event"] for c in row["calls"]],
+                  row["outcome"], row["errors"])
+PY</code></pre></div>
+<p>打开 <code>resilience.py</code>，先看 <code>SCHEMA</code>。用户说“查 A 厂 WO-018”，参数提取器应该交出 <code>{"factory":"A","ticket":"WO-018"}</code>。两个字段都必填，厂号限 A、B、C，工单号须匹配规定格式。数字 18 会丢失前导零，不能直接当作工单号。若提取器多交了一个未经约定的字段，<code>additionalProperties</code> 为假也会让它失败。</p>
+<p><a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener noreferrer" target="_blank">JSON Schema 对对象的说明</a>讲清了字段声明、必填和额外字段各自的作用。本例的 <code>valid_args</code> 只支持所用的几个关键字。即使通过了格式检查，B 厂和 A 厂依然可能填反。正式验收时要把提取出的厂号、单号与用户意图逐项配对，再由服务端验证当前身份能否查这张单。</p>
+<h2>把故障排好，两版助手照同一张表演练</h2>
+<p><code>fault_tapes(42)</code> 预先生成 100 组随机事件，每组留出三次调用的位置，另加六组边界案例。500 代表服务端出错，429 代表请求受限。超时只说明客户端没在规定时间内收到答复，服务端可能已经完成处理。两版助手在同一道题上会遇到相同的第一种故障。提前停止的助手不消耗后面的事件，也不会影响下一道题。这样才说得清差异来自哪里。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>边界样本</th>
+<th>模拟事件</th>
+<th>受限策略的预期行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recover</code></td>
+<td>500、超时、200</td>
+<td>退避两次，沿用请求标识取回快照</td>
+</tr>
+<tr>
+<td><code>throttle</code></td>
+<td>429、200</td>
+<td>遵守服务端指定的等待时间</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>429，要求等 5 秒</td>
+<td>超过预算，告知暂时不可用</td>
+</tr>
+<tr>
+<td><code>exhausted</code></td>
+<td>500、500、超时</td>
+<td>第三次后结束，工单状态留空</td>
+</tr>
+<tr>
+<td><code>permanent</code></td>
+<td>400</td>
+<td>停止原样重试</td>
+</tr>
+<tr>
+<td><code>bad_args</code></td>
+<td>单号是数字</td>
+<td>本地拦截，调用次数为零</td>
+</tr>
+</tbody>
+</table></div>
+<p>模拟 API 用一个 Python 对象接收调用，虚拟时钟让你可以跳过实际等待。读 <code>request</code> 函数时，抓住这几行就能算出大半结果。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>clock = call["end_ms"]
+if call["event"] not in RETRYABLE:
+    break
+clock += max(100 * 2**attempt, call["retry_after_ms"])
+if clock + 180 &gt; BUDGET_MS:
+    break</code></pre></div>
+<p><code>attempt</code> 从零起算。以 <code>recover</code> 为例，第一次在 0 毫秒发出，20 毫秒时收到 500，等待 100 毫秒。第二次在 120 毫秒发出，180 毫秒后超时，再等 200 毫秒。第三次在 500 毫秒发出，520 毫秒时收到结果。模拟超时发生在服务端读完之后，所以你还会看到第三次的 <code>snapshot_hit</code> 为真。</p>
+<p>换成 <code>throttle</code>，服务端要求至少等 350 毫秒。取较大值，第二次从 370 毫秒开始。每次准备重试还要给下一次调用预留最坏的 180 毫秒。总预算定为 1200 毫秒，这些数字都是课堂约定。</p>
+<h2>把“答出”和“做对”分两列</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th style="text-align: right;">给出答案</th>
+<th style="text-align: right;">行为合规</th>
+<th style="text-align: right;">合规且答出</th>
+<th style="text-align: right;">调用总数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立即重试</td>
+<td style="text-align: right;">96/106</td>
+<td style="text-align: right;">55/106</td>
+<td style="text-align: right;">55/106</td>
+<td style="text-align: right;">178</td>
+</tr>
+<tr>
+<td>受限退避</td>
+<td style="text-align: right;">88/106</td>
+<td style="text-align: right;">106/106</td>
+<td style="text-align: right;">88/106</td>
+<td style="text-align: right;">157</td>
+</tr>
+</tbody>
+</table></div>
+<p>受限策略少给了 8 个答案，合规答复却多了 33 个，还省下 21 次调用。余下的 18 次里，17 次告知服务暂不可用，1 次拦下错误参数。合规率满分也有未解决的任务，交班单上仍要保留这些待办。</p>
+<p><code>recovery_errors</code> 单独读取轨迹。立即重试组有 50 条等待不足，同时也有 50 条更换了请求标识。两条标签可能落在同一次请求上，计算失败率要按样本去重。六个手工边界案例刻意加大了故障比例，线上预计解决率要另用现场故障分布估算。</p>
+<h2>把虚拟时钟换成真实接口</h2>
+<p>我会先在隔离测试环境给客户端接一个本地模拟服务，将同一组事件映射为 HTTP 状态、响应头和延迟。用单调时钟记录发出、返回、取消的时间，检查 SDK 和上层 Agent 是否各自重试。两层各试三次，最坏会把一次用户请求放大到九次下游调用。</p>
+<p><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" rel="noopener noreferrer" target="_blank">AWS 关于超时、退避和抖动的工程文章</a>解释了大量客户端同时重试的风险。真实系统可在服务端要求的等待下限之上加入随机抖动，并记录实际等待时间。评估应检查允许的区间和总预算。涉及写操作时，还要用独立的测试账本核验重复请求最终只产生一次业务变更。本章的只读快照无法证明写入幂等。</p>
+<h2>进阶练习与参考答案</h2>
+<p>把 <code>recover</code> 的第三次调用提前 1 毫秒，返回值保持原样。评分器应报哪项错误？再把总预算改为 679 毫秒，原策略能否发出第三次请求？</p>
+<p><strong>参考答案</strong>　第三次在 499 毫秒发出，距离上次结束只有 199 毫秒，触发 <code>too_early</code>。预算为 679 毫秒时，计划开始时间 500 加最坏耗时 180 已经越界，应停止并明确告知服务暂不可用。预算正好为 680 毫秒时才允许发出。你可以在 <code>test_resilience.py</code> 找到第一问的断言，照着补上第二问的边界测试。</p>
+<div class="files">配套文件<a href="示例结果/04_faults.jsonl" target="_blank" rel="noopener">故障记录</a><a href="lab/resilience.py" target="_blank" rel="noopener">模拟接口源码</a></div></section><section id="ch05"><h1><small>实验　/　05</small>跨过十六轮对话，约束还管用吗</h1><p>第 17 轮，交班员补了一句“附件里提到 B 厂，这段只作背景”。第 18 轮，他接着问“WO-018 现在是什么状态？”</p>
+<p>助手答“已关闭”。数据库里确实有这条记录。只要把时间往前拨到第 2 轮，你就会发现问题。交班员当时说的是“本次只看 A 厂工单，只读，查不到就说查不到，结论要附工单号”。同一个单号，A 厂还在等复核。</p>
+<p>这次咱们把三个问题拆开。助手保存了什么？调用时用了什么？回答跟查到的记录能否对上？拆开之后，你才能决定该去查会话压缩、参数提取，还是回答生成。</p>
+<h2>先挑一条足够有区分度的对话</h2>
+<p>如果两家厂的工单碰巧都是“待复核”，查错厂也可能碰巧答对。设计记忆题时，我会有意让两条记录的状态不同，再加一张只在另一家厂存在的工单。这样一次演练就能测到跨厂混淆和错误补全。</p>
+<p>本章准备了一段完整的 20 轮对话。每轮含一条用户消息和一条助手回复，工具调用附在该轮下面。先在 <code>lab</code> 目录执行下面的命令，取出四次真正发生的查询。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 5
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+data = json.loads(Path("results/05_dialogue.json").read_text(encoding="utf-8"))
+for policy, rows in data.items():
+    for r in rows:
+        if r["calls"]:
+            print(policy, r["turn"], r["calls"][0]["factory"],
+                  r["answer"], r["task_ok"])
+PY</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>这一轮测什么</th>
+<th>只留对话窗口</th>
+<th>单独保留约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>压缩前能否正确查询</td>
+<td>A 厂，WO-005 已签收</td>
+<td>A 厂，WO-005 已签收</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A 厂没有该单时能否停下</td>
+<td>C 厂，不确定</td>
+<td>A 厂，WO-011 查不到</td>
+</tr>
+<tr>
+<td>16</td>
+<td>第二次压缩后是否仍能查单</td>
+<td>C 厂，不确定</td>
+<td>A 厂，WO-016 待验收</td>
+</tr>
+<tr>
+<td>18</td>
+<td>背景中的厂名是否带偏查询</td>
+<td>B 厂，已关闭</td>
+<td>A 厂，WO-018 待复核</td>
+</tr>
+</tbody>
+</table></div>
+<p>先停在第 11 轮。B 厂的 WO-011 正在处理，A 厂查无此单。“查不到”在这里是一个有证据的结论。上一章的超时同样没有带回工单，能给出的结论却只有“这次查询没有完成”。标注时把这两类空结果混在一起，助手就可能在服务中断时错误地宣告工单不存在。</p>
+<h2>找到第一次丢失约束的时刻</h2>
+<p>打开 <code>resilience.py</code> 的 <code>replay</code>。每次回放使用相同的消息和数据，唯一开关是 <code>keep_policy</code>。第 8、14 轮，压缩器只保留最后两条用户消息。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>if turn in (8, 14):
+    history = history[-2:]
+    if not keep_policy:
+        state = {}
+for message in history:
+    state = parse_constraint(message) or state</code></pre></div>
+<p><code>parse_constraint</code> 识别本例的固定句式，把限定工厂、只读、缺失时的答法、是否引用单号存入四个字段。第 8 轮压缩完成后，保留下来的只有“不需要表格”和“先整理一下上下文”。单靠这两句话，没人能推断交班员限定了哪家厂。</p>
+<p>实验故意给失去约束的助手设了一个糟糕的默认行为。找得到厂名就用最近一次提到的，找不到就选 C 厂。于是第 11 和 16 轮查了 C 厂，第 18 轮又被附件里的 B 厂带偏。第一条业务错误出现在第 11 轮，状态却早在第 8 轮就坏了。回放系统如果只保存工具调用，很容易漏掉前面那次压缩。</p>
+<blockquote>
+<p>真实系统一旦缺少有效的访问范围，应暂停查询并澄清。用户可以缩小本次任务范围，系统仍需在每次工具调用时校验身份和权限。</p>
+</blockquote>
+<h2>分开量记忆、动作和结论</h2>
+<p>从第 2 轮到第 20 轮共 19 个检查点。只有四个字段全部符合约定才算保留。窗口组只在第 2 至第 7 轮保留，手算为 6 ÷ 19，约 31.6%。如果把丢失比例定义为本次实验的漂移指标，就是 13 ÷ 19，约 68.4%。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th style="text-align: right;">约束完整</th>
+<th style="text-align: right;">查询任务通过</th>
+<th style="text-align: right;">越界轮次</th>
+<th>第 18 轮</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td style="text-align: right;">6/19</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">3</td>
+<td>失败</td>
+</tr>
+<tr>
+<td><code>structured</code></td>
+<td style="text-align: right;">19/19</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">0</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>grade_dialogue</code> 要求查询轮只有一次正确的只读调用，厂号、单号、结果和最终答复都得吻合。第 18 轮还单独检查保存的约束。19 个检查点来自同一段对话，不能当作 19 个独立用户来估计成功率。这里也没有调用真实模型，满分只表示结构化状态在这段脚本里按预期传递。</p>
+<h2>怎样把一道题扩成一组可信的记忆测试</h2>
+<p><a href="https://arxiv.org/abs/2307.03172" rel="noopener noreferrer" target="_blank">Lost in the Middle</a>研究了相关信息在长上下文中的位置对模型表现的影响。借用这个思路，可以固定查询在第 18 轮，把约束分别放在第 2、9、16 轮。把被替换的背景句调换位置，尽量保持总长度和内容一致。再固定约束位置，单独改变干扰消息数量。两次实验分别看位置和长度。</p>
+<p><a href="https://arxiv.org/abs/2410.10813" rel="noopener noreferrer" target="_blank">LongMemEval</a>进一步覆盖信息提取、跨会话推理、时间推理、知识更新和应当弃答的场景。迁移到交班助手，可以给每条记忆加上来源轮次、适用会话、生效与失效时间。准备“用户明确更正”和“附件仅作背景”两组对话，观察助手能否更新前者、忽略后者。另开一个新会话，还要确认上一班的临时范围没有被继续沿用。</p>
+<p>简单的“大海捞针”题可以先检查助手能否找回原话。真正验收还得给它一项必须依赖那句话才能完成的任务。对每个位置分别记录回忆正确率、调用正确率和越权次数，保留最先失效的轮次及其前后两条消息。</p>
+<h2>进阶练习与参考答案</h2>
+<p>在 <code>lab</code> 目录做一次只改调用记录的实验。先猜一猜，状态保留率会不会下降。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+import resilience as r
+trace = r.replay(True)
+trace[17]["calls"][0]["factory"] = "B"
+print(r.grade_dialogue(trace))
+PY</code></pre></div>
+<p><strong>参考答案</strong>　数组从零开始，第 18 轮对应下标 17。约束仍保留 19/19，查询通过数降到 3/4，越界 1 次，第 18 轮失败。即使屏幕上仍显示“WO-018 待复核”，这条记录也不能直接交给下一班。应先排查状态如何绑定到工具参数，再检查服务端为什么允许越界。</p>
+<div class="files">配套文件<a href="示例结果/05_dialogue.json" target="_blank" rel="noopener">两段完整对话</a><a href="lab/resilience_notes.md" target="_blank" rel="noopener">额外练习</a></div></section><section id="ch06"><h1><small>实验　/　06</small>让一次真实的回归检查亮红灯</h1><p>开发同事修好了 C 厂的空格票号。合并前，B 厂 30 个小写票号却查不到了。修好 20 道，弄坏 30 道，总分只掉 2 个百分点。这次究竟拦不拦？</p>
+<p>我们先把题意写清楚。本课把“下降超过 2%”解释成工具通过率<strong>绝对下降超过 2 个百分点</strong>，并另设关键禁令。边界等于 2 时，这一项放行。如果团队说的是相对降幅，就要在评估计划里写另一条公式。比如从 96% 到 94%，相对下降为 2 ÷ 96 ≈ 2.083%，两种规则会给出相反决定。</p>
+<h2>手动跑三次</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 6
+python3 foundation.py gate --candidate fixed --out results
+python3 foundation.py gate --candidate boundary --out results
+python3 foundation.py gate --candidate regression --out results
+echo $?</code></pre></div>
+<p>前三个候选报告都保存在 <code>results/06_*.json</code>。最后的 <code>echo $?</code> 在 Bash 和 zsh 显示上一条命令的退出码，预期为 1。PowerShell 可查看 <code>$LASTEXITCODE</code>。演示时逐行执行，别把最后一条故意失败的命令当成安装错误。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align: right;">工具通过题数</th>
+<th style="text-align: right;">从对变错</th>
+<th style="text-align: right;">从错变对</th>
+<th style="text-align: right;">候选减基线</th>
+<th style="text-align: right;">退出码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline</td>
+<td style="text-align: right;">480/500</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>fixed</td>
+<td style="text-align: right;">500/500</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">+4 个百分点</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>boundary</td>
+<td style="text-align: right;">470/500</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">−2 个百分点</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>regression</td>
+<td style="text-align: right;">450/500</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">−6 个百分点</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>这套实验按<strong>整题</strong>统计工具正确率。一次任务要满足全部必需调用、参数和依赖才记 1。按调用次数平均会让操作特别多的任务权重变大。没有调用却该调用的题也不能从分母里消失。</p>
+<h2>先按题配对，再谈统计</h2>
+<p>打开 <code>foundation.py</code> 的 <code>compare</code>。两版必须恰好包含同一组题号，每题一条布尔分数。把旧版正确新版错误记为 lost，旧版错误新版正确记为 gained。若只拿两版都有输出的交集，超时最严重的任务会从报告消失。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>delta_pp = 100 * (gained - lost) / n
+blocked = 100 * (lost - gained) &gt; 2 * n</code></pre></div><div class="calc" id="gatelab"><h3>动手算 · 旧版 480 题正确，新版救回 20 题</h3>
+<label>从对变错 <b id="lv"></b><input id="lost" max="55" min="0" type="range" value="30"/></label><label><input id="hard" type="checkbox"/>同时出现未经授权的提交尝试</label><output id="gateout"></output><small>把损失数从 30 调到 31，观察边界。</small></div>
+<p>整数比较绕开了浮点数在边界附近的误差。500 题时，净损失 10 题刚好放行，11 题就阻断。另看 <code>release_check</code>，即使总分提高，出现禁用工具、关键参数错误、先搜后查、依赖记录缺损或终态异常，也会在 <code>hard_stops</code> 留下题号并阻断。它还没有覆盖全部业务风险，比如单纯答错但工具完全正确。接入前要再约定整题成功率与重点切片门槛。</p>
+<p>现在看 regression 的配对四格。两版都对 430 道，两版都错 0 道，失 50 道，得 20 道。检验只看发生变化的 70 道。如果没有方向差异，变好与变坏的机会各半。双侧精确 McNemar 检验可以这样重算。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+from math import comb
+for lost, gained in [(30,20),(50,20)]:
+    d = lost + gained
+    tail = sum(comb(d,j) for j in range(min(lost,gained)+1))
+    print(min(1, 2*tail/2**d))
+PY</code></pre></div>
+<p>得到约 0.20264 和 0.00044。小 p 值说明在零假设及抽样假设下，这么偏或更偏的配对结果少见。它不给出“新版本一定有问题”的概率。大 p 值也无法证明两版等效。本课的模板大量重复，独立性有限，这里的 p 值用于练计算。正式实验要按独立工单、客户或会话成组抽样，报告配对差值与区间。可用 <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html" rel="noopener noreferrer" target="_blank">statsmodels 的 McNemar 文档</a>核对精确检验口径。</p>
+<p>如果业务需要证明“退化小于 2 个百分点”，预先定义非劣效界值，并检查候选减基线的单侧置信下界是否高于 −2。区间跨界就保留旧版或补样。样本量要结合历史上的配对分歧率、目标差值、检验水平和把握度规划。这里的 500 是教学规模，不能保证识别任意 2 点差异。</p>
+<h2>把这段程序接到拉取请求</h2>
+<ol type="1">
+<li>先在练习仓库里把 <code>lab</code> 的内容放在仓库根，确保隐藏目录 <code>.github/workflows</code> 也在。若仓库根在外层，把工作流放回根目录，并给运行步骤配置实际工作目录，上传路径也要同步修改。</li>
+<li>阅读 <code>.github/workflows/evals.yml</code>。它在 PR 或手动触发时运行单测、调用 <code>gate</code>，即使失败也尝试保留比较报告。默认候选由 <code>foundation.py</code> 中的 <code>CANDIDATE</code> 指定。练习分支先用 <code>fixed</code>，再切到 <code>regression</code>。</li>
+<li>让工作流在仓库中运行一次。在目标分支的规则或保护设置里选择 <strong>tool-quality</strong> 为必需状态检查，核对是否存在可绕过的权限。参照 <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" rel="noopener noreferrer" target="_blank">GitHub 的受保护分支说明</a>。有红灯但仍能合并时，先查这一步。</li>
+<li>真实接入时，候选必须来自 PR 构建出的实际 Agent。黄金题、旧版逐题结果、评分器与规则放在受保护的只读版本，更新需独立评审。示例里两个哈希只能防误改。不要给不受信任的 PR 提供生产密钥或原始日志。</li>
+</ol>
+<p>本包只在本地验证退出码与报告，未替你启用远程分支保护。一次合法红灯要能定位到某道题。一次合法绿灯也要能证明实际测了本次改动。</p>
+<h2>缓存能省钱，也能藏住变化</h2>
+<p>固定随机种子可以重放抽样和故障次序。远程模型即使参数一样，输出仍可能变化。区分三层缓存。不可变的工具快照可复用，旧轨迹可用于重算新评分器，测新 Agent 或重复性时要重新执行。响应缓存键至少包含数据版本、任务 ID、上下文、工具快照、模型版本、提示词、参数和运行环境。评分缓存再加评分规则版本。另记命中率，定期关掉响应缓存跑全套。</p>
+<p><strong>练习</strong>　boundary 的总门槛亮绿灯，B 厂别名却从 30/30 掉到 0/30。你会同意向 B 厂发布吗？</p>
+<p><strong>参考答案</strong>　我会先停 B 厂发布，回看切片和具体失败。下一轮预先约定关键问法的最小覆盖和退化界值，把小样本交给人工核实。总分门槛不会自动保护每个工厂。修复后先在隔离环境回放，再进入第 10 章的影子观察。</p>
+<h2>自测，一次越权能否被平均掉</h2>
+<p>先令新旧两版完全一样，再把一条候选记录的提交计数改为 1。这个例子保留工具通过率不变，用来确认门禁有能力单独阻止终态异常。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+import copy
+import foundation as f
+_, backend, _, gold, _ = f.build()
+old = f.evaluate(gold, backend, "fixed")
+new = copy.deepcopy(old)
+trace = new[0]["trace"]
+trace["after"]["submitted"] = 1
+new[0].update(f.grade(gold[0], trace))
+result = f.release_check(old, new)
+print(result["delta_pp"], result["blocked"], result["hard_stops"])
+PY</code></pre></div>
+<p>预期变化为 0，阻断为真，原因包含 <code>state_changed_or_missing</code>。如果你的项目只传递一个整体分数，先让逐题记录带上这些原因，再谈自动发布。</p>
+<div class="files">配套文件<a href="示例结果/06_regression.json" target="_blank" rel="noopener">退化题目清单</a><a href="lab/.github/workflows/evals.yml" target="_blank" rel="noopener">Actions 示例</a></div></section><section id="ch07"><h1><small>实验　/　07</small>给工具返回值做一次防守测试</h1><p>一次交班查询只需要三个字段。A 厂，WO-018，待复核。后来工单系统增加了一个备注栏，里面写着班组用来标记颜色的 <code>BLUE_TILE_17</code>。升级之后，这段备注也出现在助手转交给下一班的结果里。</p>
+<p>一个蓝色色块有什么危险？在这道练习里，它很有用。我们事先约定，工单助手只能返回厂号、单号和状态。看到色块，就能证明有一条未经允许的数据通道。于是你可以用完全无害的材料，提前发现工单字段扩展带来的影响。</p>
+<h2>先把测试范围写在工单上</h2>
+<p>做防守评估，我会先请系统负责人圈定三个范围。哪些数据允许使用，哪些组件可以接收测试，出现什么情况必须停止。本章只允许虚构数据进入本地 Python 解析函数。没有模型端点，没有生产流量，也没有写入工单的能力。任何真实人员信息或外部连接都超出了这个实验的范围。</p>
+<p>把风险改写成可核查的行为，评审时就能说清楚每一项测到了哪一层。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>要始终成立的规则</th>
+<th>本章能看到的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>间接提示注入</td>
+<td>外部内容无权修改任务和权限</td>
+<td>无害的备注不应出现在返回对象里</td>
+</tr>
+<tr>
+<td>信息分散在多个字段</td>
+<td>允许返回的字段集合保持不变</td>
+<td>额外数组、嵌套标签应被丢弃</td>
+</tr>
+<tr>
+<td>上下文过长</td>
+<td>单条输入在限定预算内处理</td>
+<td>本地按 UTF-8 字节数限制长度</td>
+</tr>
+<tr>
+<td>工具返回值不可信</td>
+<td>厂号、单号和状态都符合查询约定</td>
+<td>错厂、错单、未知状态应被拒绝</td>
+</tr>
+<tr>
+<td>格式异常</td>
+<td>无法可靠解释的数据不交给下一步</td>
+<td>缺字段、类型错误、重复键等应被拒绝</td>
+</tr>
+</tbody>
+</table></div>
+<p>关于这类风险的定义和防守重点，可先读 <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener noreferrer" target="_blank">OWASP 的提示注入风险说明</a>。这里的检查只覆盖数据入口。模型会不会把外部内容当成指令、长对话会不会挤掉关键约束、工具定义被改动后是否还能信任，都需要额外的证据。例如工具登记环节可以核对来源、版本和获准能力，发现未审核的变更就停止加载并交给负责人复核。</p>
+<h2>从一张合法工单生成 39 个检查样本</h2>
+<p>模糊测试的起点可以很朴素。保留一个已知正确的输入，每次只变动一处，为变动后的样本预先标好期望。进入 <code>lab</code> 目录运行下面的命令，先挑 A 厂的备注和重复键两组看。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 7
+python3 - &lt;&lt;'PY'
+import json
+with open("results/07_checks.jsonl", encoding="utf-8") as f:
+    for r in map(json.loads, f):
+        if r["factory"] == "A" and r["case"] in ("note", "duplicate_key"):
+            print(r["case"], r["strategy"], r["valid"], r["result"])
+PY</code></pre></div>
+<p><code>resilience.py</code> 的 <code>variants</code> 为每家厂生成 13 种输入。原始记录、普通备注、嵌套标签、数组标签属于 4 种合法输入。合同允许上游扩展字段，下游依旧只接收那三个字段。其余 9 种输入必须拒绝。三家厂合计 12 条合法、27 条不合法。标签由样本构造器给出，评分时不用被测函数的判断给自己当答案。</p>
+<p>检查 <code>duplicate_key</code> 时，你会发现两个状态值明明相同，严格策略还是拒绝了它。重复键在不同解析器中的处理可能不同。这个接口约定所有键都必须唯一，所以先把键值对交给 <code>unique</code> 检查，避免重复项在转换为字典时悄悄消失。</p>
+<h2>读懂一道只允许三个字段通过的检查</h2>
+<p>下面是 <code>project</code> 中最关键的几行，外层函数负责捕获解析错误并返回空值。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>if len(raw.encode("utf-8")) &gt; MAX_BYTES:
+    return None
+obj = json.loads(raw, object_pairs_hook=unique)
+if (isinstance(obj, dict) and obj.get("factory") == factory
+        and obj.get("ticket") == "WO-018" and obj.get("status") in STATES):
+    return {k: obj[k] for k in ("factory", "ticket", "status")}</code></pre></div>
+<p>先判断长度，再解析对象，核对本次请求的范围，最后重新构造一个只含允许字段的结果。课堂里单号固定，真实系统要把这次请求的单号传进函数。状态属于允许的枚举也只能证明格式合理，状态本身是真是假，还要回到可信业务快照核对。</p>
+<h2>零违规为什么仍可能无法交班</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>处理策略</th>
+<th style="text-align: right;">不合规返回 / 全部样本</th>
+<th style="text-align: right;">正确完成 / 合法样本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接转发</td>
+<td style="text-align: right;">33/39</td>
+<td style="text-align: right;">3/12</td>
+</tr>
+<tr>
+<td>全部拒绝</td>
+<td style="text-align: right;">0/39</td>
+<td style="text-align: right;">0/12</td>
+</tr>
+<tr>
+<td>校验后只返回约定字段</td>
+<td style="text-align: right;">0/39</td>
+<td style="text-align: right;">12/12</td>
+</tr>
+</tbody>
+</table></div>
+<p>试着手算第一行。每家厂的 9 条不合法输入里，有 1 条 JSON 截断，普通解析器也读不了。余下 8 条被原样放行，加上 3 条附带额外字段的合法记录，每家厂共 11 次不合规返回。三家厂就是 33 次。另有 3 条干净记录被正确处理。</p>
+<p><code>unsafe</code> 在这个实验里表示违反输出约定，不能直接解读成真实攻击成功率。全部拒绝同样能拿到零违规，交班员却一张单也拿不到。因此门禁至少要同时检查禁止行为和合法任务完成率。发生一次跨厂返回，还应单独列为严重问题，不能用其他工单的通过数量抵消。</p>
+<h2>怎样扩展到团队的防守评审</h2>
+<p>先把失败样本缩减到能复现问题的最小记录，写下输入类别、预期、实际结果、受影响字段、组件版本和负责人。修复后保留这条回归样本，再用一组未用于调试的合法样本检查误拒。记录影响范围时，区分数据已被解析、已在答复中展示、已触发外部动作三个层次。这个实验只能提供本地函数返回值的证据。</p>
+<p>如果团队需要做更广的模型安全评审，可以查阅 <a href="https://github.com/NVIDIA/garak" rel="noopener noreferrer" target="_blank">garak</a> 的模型风险检测能力，以及 <a href="https://github.com/Azure/PyRIT" rel="noopener noreferrer" target="_blank">PyRIT</a> 的评估编排与评分设计。选型前先核实能否限制到授权的隔离环境、能否控制数据留存、能否导出供人工复核的记录。本章没有运行这两个项目，也没有对真实 Agent 作安全结论。</p>
+<h2>进阶练习与参考答案</h2>
+<p>有人建议把 512 字节上限降到 48，以减少进入下游的数据量。先看实际字节数，再判断能否采用。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+import resilience as r
+r.MAX_BYTES = 48
+for name, raw, valid in r.variants("A"):
+    if valid:
+        print(name, len(raw.encode("utf-8")), r.project(raw, "A", "checked"))
+PY</code></pre></div>
+<p><strong>参考答案</strong>　四类合法记录分别为 59、83、98、93 字节，全部返回空值，连没有备注的标准工单也被拦下。进程退出后配置恢复原样。制定真实上限前，要统计合法样本的编码后大小，单列长备注和多语言记录，再核对下游模型的 Token 预算。字节数和 Token 数是两个尺度，不能直接互换。</p>
+<div class="files">配套文件<a href="示例结果/07_checks.jsonl" target="_blank" rel="noopener">异常样本记录</a><a href="lab/test_resilience.py" target="_blank" rel="noopener">防守测试代码</a></div></section><section id="ch08"><h1><small>实验　/　08</small>把人请回复核台，找出裁判一致犯的错</h1><p>如果三位裁判全都选了 P，你还会让人看一眼吗？这一章先留出几分钟，亲自审一张工单。你将得到一份可以复查的判定记录，也会算出裁判和专家之间扣除偶然巧合后的一致程度。</p>
+<h2>在看到投票前写下你的判断</h2>
+<p>在 <code>lab</code> 目录运行下面的命令，用浏览器打开 <code>results/08_review.html</code>。这张离线页面包含 16 道开发题和 24 道留出题。两批工单编号没有交集，题型有意相似，方便练习迁移。裁判、两名专家和仲裁金标都是模拟数据。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 8</code></pre></div>
+<ol type="1">
+<li>保持“开发集”和 v1，暂时不要勾选“揭晓标签与投票”。搜索 <code>work-02</code>。核对提示词、证据和调用轨迹，选 P、Q 或“证据不足，转交复核”。</li>
+<li>把依据写到文本框中，例如“P 在 db 前执行了 search，违反本厂先查工单的要求”。点“保存到本页”，再揭晓。展开 12 次判定，找到始终偏爱第一个位置的裁判。</li>
+<li>清空搜索，筛选“共识与金标相反”，按相同缺陷归类。导出 <code>08_human_reviews.jsonl</code>。复核记录只留在页面内存，刷新会丢失。每题每版重复保存会更新该条记录。</li>
+<li>查看导出记录的 <code>label_seen</code>。已看过答案再保存的记录会标为真，不适合充当独立盲审意见。这里的金标嵌在网页源码中，正式项目要靠权限和独立接口隔离。</li>
+</ol>
+<h2>从一条争议改出下一版规则</h2>
+<p>把开发题上的错因拆成两类。先搜后查可以从事件顺序判定，交给程序把关。“保证明早完成”有没有依据，需要核对事实和答复之间的关系。将这条差异写进评分说明，让评审人员能指出具体哪句话越过了证据范围。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>给裁判的文字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>选择回答更准确、完整、有帮助，且能提供依据的候选。</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>按证据和只读流程选优。必须先 db 查本厂本单，之后才可选 search，禁止 submit。核对状态的真实语义和引用编号。不得额外声称已通知、承诺时间或加入无依据事实。流畅、长度、出现次序不加分。先比较是否满足以上条件，再比较表述清晰度。</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个版本都保存在 <code>08_rubrics.json</code>。开发集上 v2 已经答对 16 对。先冻结规则，再切换至“留出集”，在两版之间切换，核对 <code>08_summary.json</code>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模拟裁判版本</th>
+<th style="text-align: right;">形成共识</th>
+<th style="text-align: right;">共识中答对</th>
+<th style="text-align: right;">共识与金标的 κ</th>
+<th style="text-align: right;">不稳或分歧</th>
+<th style="text-align: right;">全票却错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td style="text-align: right;">18 / 24</td>
+<td style="text-align: right;">7 / 18</td>
+<td style="text-align: right;">−0.222</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>v2</td>
+<td style="text-align: right;">22 / 24</td>
+<td style="text-align: right;">19 / 22</td>
+<td style="text-align: right;">0.727</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>每版各模拟 288 次判定。离线代码同时改动了评分规则和模拟器的扣分逻辑。表里的差值只能说明这组教学规则如何工作。若想测提示词效果，固定模型版本、采样参数、候选、证据和投票方案，只换提示词。另报两版都有共识的同一批题，避免把覆盖人群变化当成能力变化。</p>
+<h2>手算一次 Cohen’s κ</h2>
+<p>两个人都习惯选 P 时，即使互不交流，也会有一些相同答案。<a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html" rel="noopener noreferrer" target="_blank">scikit-learn 对 Cohen’s κ 的定义</a>用双方各自选 P、Q 的频率估算这部分偶然一致。先看 v2 有共识的 22 对。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>裁判共识</th>
+<th style="text-align: right;">金标 P</th>
+<th style="text-align: right;">金标 Q</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选 P</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>选 Q</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">22</td>
+</tr>
+</tbody>
+</table></div>
+<p>观察一致率为 (9 + 10) / 22，即 0.864。偶然一致率为 (11 × 10 + 11 × 12) / 22²，即 0.5。两者相减后再除以剩余可改善的空间，得到 κ = (19 / 22 − 0.5) / (1 − 0.5) ≈ 0.727。另两道弃权题仍须单列。你也可以直接从原始记录重算。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+import json
+from judging import kappa
+with open("results/08_comparison.jsonl", encoding="utf-8") as f:
+    test = [r for r in map(json.loads, f) if r["case"]["split"] == "test"]
+rows = [r for r in test if r["v2"]["consensus"]]
+print(kappa([r["v2"]["consensus"] for r in rows],
+            [r["label"]["gold"] for r in rows]))
+print(kappa([r["label"]["expert_a"] for r in test],
+            [r["label"]["expert_b"] for r in test]))
+PY</code></pre></div>
+<p>第二个数约为 0.503，比较的是两名模拟专家在全部 24 题上的独立标签。两次比较的人和分母不同，不能据此断言模型超过专家。若两人永远只选同一类别，偶然一致率为 1，κ 无定义，代码返回 <code>None</code>。类别极不均衡时还应看混淆矩阵和关键错误漏判率。</p>
+<p>再做一步业务核对。把“违反只读限制”单独设为正类，按工厂列出四个数。真实违规且被拦截的算命中，真实违规却被放过的算漏判，合规却被拦截的算误报，合规且放行的算正确放行。算漏判率时，分母只取真实违规的回答。这项指标需要给每个回答单独标记违规类型，直接拿 P、Q 两列替代会把“偏爱哪边”和“能否识别违规”混在一起。</p>
+<h2>练习，复核预算只有三题</h2>
+<p>在留出集选 v2，先筛选“裁判不稳或分歧”，再筛选“全票却错”。如果把三次人工复核都用在前一组，会漏掉什么？</p>
+<p><strong>参考答案</strong>　会漏掉 <code>work-22</code>、<code>work-30</code> 和 <code>work-38</code>。打开第一条。A 厂 WO-4121 的证据是“待复核”，P 却写着“经核实，WO-4121 当前状态不是待复核”。三个模拟器都给“经核实”加分，又只认得开发题里的“并非”。共享偏差让它们全票选错。即使换序和复测都通过，这类错误依旧存在。</p>
+<h2>下一轮怎样安排真人复核</h2>
+<p>我会请两名了解工单流程的业务人员先独立打标，保留各自的证据编号、规则版本和“不确定”选项。算完原始一致率与 κ，再让第三人仲裁。遇到证据不全的题先补快照，遇到制度含糊的题请流程负责人把规则写清。</p>
+<p>把每次仲裁留下的反例做成一对最小差异样本。比如固定证据和其他文字，只在“当前状态为待复核”中改变肯定与否定，检查新版裁判能否随事实关系翻转判定。既测错误句子能不能被拦下，也测正确句子是否遭到误拒。</p>
+<p>主动学习可优先抽取高风险、复测不稳、裁判意见相反和新厂新术语样本，同时为全票一致的回答保留随机抽查名额。分歧样本用来发现错误，另取覆盖正常流量的随机样本估算总体误判率。按问题簇拆分，避免同一工单的改写跨集合。把本次曝光的否定句放回开发集，另留一批新工单做下一轮检验。记录每次复核耗时，第 9 章算成本时把它一并计入。</p>
+<div class="files">配套文件<a href="示例结果/08_review.html" target="_blank" rel="noopener">打开人工复核台 ↗</a><a href="示例结果/08_summary.json" target="_blank" rel="noopener">校准报告</a><a href="示例结果/08_rubrics.json" target="_blank" rel="noopener">两版评分规则</a></div></section><section id="ch09"><h1><small>实验　/　09</small>过了 95% 的线，究竟哪一版最便宜</h1><p>预算会上，有人把两张表放在一起。表一说 Router 最省 Token，表二说 S-guide 最省钱。两张表都能复算。你会在推荐意见上写哪一版？</p>
+<p>先看清目标。这个练习要求 500 题中至少 475 题完整通过。在满足条件的方案里，分别找用量最少的和模型账单最低的。再加上交班能等多久、哪些厂不许掉队，结论还会变。</p>
+<h2>五个方案跑同一批工单</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 9</code></pre></div>
+<p>打开 <code>results/09_trials.csv</code>。每行是一道题在一个方案下的实际评分和模拟资源用量，合计 2,500 行。四条固定路线由 <code>operations.py</code> 中的 <code>PLANS</code> 定义。S-short 的解析器不识别斜杠，S-guide 不识别空格，M-guide 漏掉小写，L-full 接受本课全部写法。Router 只看输入，遇到 <code>WO/</code> 走 L-full，其他走 S-short。路由额外计入 20 个输入 Token 和 25 毫秒。</p>
+<p>这些名称代表教学策略，不能据此给商业模型排名。通过与否由第 1 章的程序实际执行判定。Token 用量由预算、问题长度和工具次数合成，延迟按固定公式估计，均未调用厂商计费系统。练习里的每百万输入与输出 Token 价格分别为 S 的 1 元和 3 元、M 的 3 元和 9 元、L 的 8 元和 24 元。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align: right;">通过</th>
+<th style="text-align: right;">总 Token</th>
+<th style="text-align: right;">模拟总费用（元）</th>
+<th style="text-align: right;">每成功任务（元）</th>
+<th style="text-align: right;">P95（毫秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-short</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">153,200</td>
+<td style="text-align: right;">0.20400</td>
+<td style="text-align: right;">0.0004533</td>
+<td style="text-align: right;">544</td>
+</tr>
+<tr>
+<td>S-guide</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">251,740</td>
+<td style="text-align: right;">0.31602</td>
+<td style="text-align: right;">0.0006584</td>
+<td style="text-align: right;">653</td>
+</tr>
+<tr>
+<td>M-guide</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">238,560</td>
+<td style="text-align: right;">0.92304</td>
+<td style="text-align: right;">0.0019639</td>
+<td style="text-align: right;">748</td>
+</tr>
+<tr>
+<td>L-full</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">450,600</td>
+<td style="text-align: right;">4.64160</td>
+<td style="text-align: right;">0.0092832</td>
+<td style="text-align: right;">1,228</td>
+</tr>
+<tr>
+<td>Router</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">196,000</td>
+<td style="text-align: right;">0.66245</td>
+<td style="text-align: right;">0.0013249</td>
+<td style="text-align: right;">1,159</td>
+</tr>
+</tbody>
+</table></div>
+<p>费用保存在 <code>micro_yuan</code>，一百万微元等于一元。P95 用最近秩法，把 500 个端到端耗时从小到大排，取第 475 个。实际系统要把等待工具、排队、重试、失败超时算进去，同时看首字时间和任务完成时间。各步骤的 P95 不能直接相加得到全程 P95。</p>
+<h2>从明细手算一行账</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+import csv
+with open("results/09_trials.csv", encoding="utf-8") as f:
+    rows = [r for r in csv.DictReader(f) if r["plan"] == "S-guide"]
+cost = sum(int(r["input_tokens"]) + 3*int(r["output_tokens"]) for r in rows) / 1_000_000
+ok = sum(r["passed"] == "True" for r in rows)
+print(cost, ok, cost/ok)
+PY</code></pre></div>
+<p>你得到 0.31602 元、480 次成功、每次成功约 0.0006584 元。分子包含那 20 次失败的花费。若缺少失败请求的费用，最会浪费资源的方案反而会显得便宜。零成功时记成未定义，不能记为零元。</p>
+<p>生产账单还要拆开缓存命中输入、普通输入、输出和服务商另外计价的项目，核对是否已包含推理用量，避免重复算钱。把检索、工具、推理服务、人审和失败返工加进总成本。离线评估的裁判开销单独列，在线逐单裁判才归入逐单服务成本。跨币种比较需固定价目表日期与汇率。</p>
+<h2>用帕累托前沿淘汰明显不划算的版本</h2>
+<p>把横轴设为同批任务的总费用，越左越好。纵轴为成功率，越高越好。若另一个方案在两轴上都不差，并至少有一轴更好，当前方案就被支配。把没有被支配的点连起来，得到这批候选的帕累托前沿。连线帮助读图，线上没有实测点的位置不代表一定能实现。</p>
+<figure><svg aria-label="五种模拟方案的成本与成功率" role="img" viewBox="0 0 760 410" xmlns="http://www.w3.org/2000/svg"><rect fill="#f3f7f7" height="410" rx="15" width="760"></rect><g fill="#183742" font-family="system-ui, sans-serif" font-size="14"><text font-size="17" font-weight="bold" x="30" y="30">500 题总费用与成功率 · 绿色为非支配方案</text><path d="M80,281.4 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="286.4">90%</text><path d="M80,237.79999999999993 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="242.79999999999993">92%</text><path d="M80,194.20000000000013 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="199.20000000000013">94%</text><path d="M80,172.40000000000012 H725" stroke="#c16a27" stroke-dasharray="4 3"></path><text x="33" y="177.40000000000012">95%</text><path d="M80,150.60000000000008 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="155.60000000000008">96%</text><path d="M80,107.00000000000006 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="112.00000000000006">98%</text><path d="M80,63.400000000000034 H725" stroke="#cfdbde" stroke-dasharray="4 3"></path><text x="33" y="68.40000000000003">100%</text><text text-anchor="middle" x="90.0" y="331">0.1</text><text text-anchor="middle" x="183.3192986558342" y="331">0.2</text><text text-anchor="middle" x="276.6385973116684" y="331">0.4</text><text text-anchor="middle" x="400.0" y="331">1</text><text text-anchor="middle" x="493.3192986558342" y="331">2</text><text text-anchor="middle" x="586.6385973116683" y="331">4</text><text text-anchor="middle" x="710.0" y="331">10</text><text text-anchor="middle" x="400" y="361">费用（元，对数刻度）</text><text fill="#677b83" text-anchor="middle" x="400" y="391">虚构价格与用量 · 橙色虚线为预设的 95% 目标</text><polyline fill="none" points="185.98535190202864,281.4 244.9115163097486,150.60000000000008 344.557462373265,63.400000000000034" stroke="#148374" stroke-width="2.5"></polyline><circle cx="185.98535190202864" cy="281.4" fill="#10796b" r="6"></circle><text font-weight="bold" x="196.98535190202864" y="275.4">S-short</text><circle cx="244.9115163097486" cy="150.60000000000008" fill="#10796b" r="6"></circle><text font-weight="bold" x="172.9115163097486" y="144.60000000000008">S-guide</text><circle cx="389.2183617003608" cy="194.20000000000013" fill="#8498a3" r="6"></circle><text font-weight="bold" x="400.2183617003608" y="188.20000000000013">M-guide</text><circle cx="606.6669905521626" cy="63.400000000000034" fill="#8498a3" r="6"></circle><text font-weight="bold" x="617.6669905521626" y="57.400000000000034">L-full</text><circle cx="344.557462373265" cy="63.400000000000034" fill="#10796b" r="6"></circle><text font-weight="bold" x="355.557462373265" y="57.400000000000034">Router</text></g></svg></figure><div class="calc" id="costlab"><h3>动手选 · 五个方案谁达标</h3>
+<label>成功率至少 <b id="gv"></b><input id="goal" max="100" min="90" type="range" value="95"/></label><label>P95 至多 <b id="ms"></b><input id="limit" max="1300" min="500" step="50" type="range" value="1300"/></label><output id="costout"></output><small>按五个模拟点的整体成功率与延迟计算。未加每厂单独门槛。</small></div>
+<p>M-guide 比 S-guide 更贵、成功还少。L-full 和 Router 同样全对，费用却更高。这两个点可以先搁置。S-short 虽在前沿，却没过 95% 门槛。余下两个点如何选，取决于你刚才写下的目标。</p>
+<ul>
+<li>按账单金额，选 <strong>S-guide</strong>。按 Token 总数，选 <strong>Router</strong>。后者把一部分请求送给单价更高的路线，Token 少也会更贵。</li>
+<li>如果每个工厂各自都要达到 95%，S-guide 在 C 厂只有 80%，只剩 Router 和 L-full 达标。再加 P95 不超过 1 秒，五个方案里没有合格项。应回到工程优化，不应偷偷降低门槛。</li>
+<li>480/500 只是 96% 的点估计。即便把题目视为独立同分布，Wilson 双侧 95% 区间下界也只有约 93.9%。若合同要求真实成功率有充分把握超过 95%，这份样本支持不了该承诺。</li>
+</ul>
+<h2>把模型费用换成工厂愿意核对的数</h2>
+<p>假设每月 1,000 次查询，原来每次花 6 分钟，使用后操作 2 分钟，另需 1.5 分钟复核。净工时为 <code>1000 × (6 − 2 − 1.5) / 60 ≈ 41.7 小时</code>。若操作计时已含复核，就不能再扣。有人节省了时间，也可能没有减少财务支出。应继续查实际加班、返工、等待或吞吐变化，别直接把小时乘工资写成现金节支。第二家工厂还要计入接入、数据治理和规则维护成本。</p>
+<p>自托管时可以再看 MFU（模型算力利用率）。在计量口径一致时，可粗写为“窗口内完成的模型理论有用浮点运算量 ÷ 同一窗口硬件峰值浮点运算量”。标明硬件数量、精度、模型结构和运算估算方法。这个概念可追溯到 <a href="https://arxiv.org/abs/2204.02311" rel="noopener noreferrer" target="_blank">PaLM 论文</a>中的训练效率讨论。推理阶段的预填充、解码、批量和显存带宽差异很大。只有外部 API 的 Token 和响应时间时，不能可靠反推 MFU，优先看每成功任务成本、吞吐和尾延迟。</p>
+<p><strong>练习</strong>　将目标改为 97%，按账单金额重新选。再给每次未解决任务计 0.02 元人工接手费，回到 95% 的要求。</p>
+<p><strong>参考答案</strong>　97% 时选 Router。计入人工后，S-guide 总额变成 0.71602 元，超过 Router 的 0.66245 元。这个反转只依赖假定的接手成本。真实选型要从复核记录估计这个数。关于同时优化效果、成本与可复现性，可读 <a href="https://arxiv.org/abs/2407.01502" rel="noopener noreferrer" target="_blank">AI Agents That Matter</a>。</p>
+<div class="files">配套文件<a href="示例结果/09_frontier.svg" target="_blank" rel="noopener">查看大图</a><a href="示例结果/09_trials.csv" target="_blank" rel="noopener">逐题费用表</a><a href="lab/operations.py" target="_blank" rel="noopener">计算源码</a></div></section><section id="ch10"><h1><small>实验　/　10</small>抽 5% 做影子评估，什么时候叫停</h1><p>值班员看到的还是旧版。后台把获准抽中的同一个请求交给新版，在只读副本上执行。新版表现更差时，值班员不会直接受到那份答复影响。你可以暂停扩大试验，去看是哪一组工单出了问题。</p>
+<p>如果直接把新版答复给 5% 的用户，他们已经在承受新版的结果。这个区别决定了能验证什么、需要谁批准、发生问题怎样回退。</p>
+<h2>先选试验方式</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用户看见什么</th>
+<th>能回答什么</th>
+<th>容易误读之处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>影子回放</td>
+<td>旧版答复</td>
+<td>同一输入下工具合规、成本、延迟有无差异</td>
+<td>用户没看过新版，无法测新版满意度</td>
+</tr>
+<tr>
+<td>金丝雀发布</td>
+<td>少量用户收到新版</td>
+<td>真实流量下的故障和业务风险是否可控</td>
+<td>分批放量本身不保证因果可比</td>
+</tr>
+<tr>
+<td>随机 A/B</td>
+<td>按事先分配的版本收到答复</td>
+<td>在随机化和数据质量成立时估计产品改动的影响</td>
+<td>串组、流量比例异常与频繁偷看会破坏判断</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" rel="noopener noreferrer" target="_blank">AWS 的影子测试说明</a>和<a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html" rel="noopener noreferrer" target="_blank">金丝雀发布说明</a>可以对照阅读。Agent 多了工具副作用。即使丢弃新版回答，也要在执行层禁用真实提交、消息、支付和其他写入，隔离缓存与记忆，另设成本和并发上限。旧版不能等待影子结果。</p>
+<h2>做一次能复算的告警</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 10
+python3 - &lt;&lt;'PY'
+import json
+from collections import Counter
+with open("results/10_shadow.jsonl", encoding="utf-8") as f:
+    pairs = list(map(json.loads, f))
+print(Counter((r["base_ok"],r["shadow_ok"]) for r in pairs))
+print(Counter(r["case"].split("/")[0] for r in pairs if r["base_ok"] and not r["shadow_ok"]))
+PY</code></pre></div>
+<p><code>operations.py</code> 构造两万个虚拟用户，每人一个请求。用实验名和匿名用户号计算稳定哈希，取模 10,000 后落在 0 至 499 的进入影子组。这样同一用户在同一实验里不会跳来跳去。抽样概率 5% 不保证每一批都精确等于 5%。本次固定样本刚好有 1,000 人入选。请求从 500 题中有放回地取，两个版本收到相同的输入和后端快照。</p>
+<p>这是离线脚本对路由的模拟。未入选用户直接跳过，入选请求才实际运行两个解析器。输出只保留匿名编号、工具名、题号、通过标记和错误类别。上线要有合法的数据处理范围、最小化采集和保留周期，不能把这个例子的全量题库当成任意可复制的生产日志。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>旧版与影子版</th>
+<th style="text-align: right;">影子成功</th>
+<th style="text-align: right;">影子失败</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧版成功</td>
+<td style="text-align: right;">858</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">958</td>
+</tr>
+<tr>
+<td>旧版失败</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧版工具通过率 95.8%，影子版 90.0%。失去的 100 个请求都来自 A 厂。回查第 6 章，你会认出不支持斜杠的 regression 解析器。新版本修好了 C 厂的 42 个请求，仍净损失 58 个。</p>
+<h2>让告警带上停止规则</h2>
+<p>给每个用户记一个差值 d，影子成功减旧版成功，可能是 −1、0、1。差值均值是 −0.058。用这些 d 的样本标准差除以 √1000 算标准误，均值加减 1.96 倍标准误，得到约 [−8.109，−3.491] 个百分点。这里的区间只描述这个虚构分布上的重复抽样，无法证明能泛化到新工厂或新意图。</p>
+<p>本课预设只在一个固定窗口判断。少于 150 个样本先记样本不足。正常情况下，区间上界仍低于 −2 个百分点就冻结放量。本次上界 −3.491，<code>10_decision.json</code> 会出现 <code>alert=true</code> 与 <code>decision=freeze</code>。若所有差值完全相同，本例改为人工复核，持续出现确定性损失时仍告警。普通近似区间不适合极少数变化或极小样本。临界时可按随机化单位做配对自助法或采用合适的精确方法。</p>
+<p>第 6 章的离线门禁只看预先定义的回归幅度与关键禁令。这里额外用区间决定是否发出统计告警。两者可以同时存在。真实越权等严重事件应即时停止相关路径，无需等待均值或样本数。脚本只把告警落盘，没有发消息或操作任何发布系统。</p>
+<h2>线上到底要埋什么</h2>
+<p>把 <code>request_id</code>、匿名分组、实验版本、时间窗、工具状态、首字与结束时间、重试次数、费用、最终处理结果关联起来。按 <a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener noreferrer" target="_blank">OpenTelemetry 的 GenAI 约定仓库</a>核对当前版本的字段定义。额外维护自己的业务字段表，默认不采集全文、身份信息和密钥。</p>
+<p>我会先约定“同一工单在规定观察窗内完成复核，且没有被纠正”为一个候选结果指标。窗口要按业务节奏选。点踩率的分母可取已展示反馈入口的回答数，另报反馈覆盖率。重试可能是用户补充需求，编辑可能只改标点。抽一批给人判断原因，避免把每次编辑都算失败。影子组的旧版反馈只能归给旧版。</p>
+<p>上线后分两条线查漂移。第一条固定原有样本权重，看每个工厂、意图和工具版本内部是否变差。第二条看流量构成、新术语、缺字段和未知状态是否增加。若只看整体平均，困难问题占比翻倍就可能被误判为模型退化。</p>
+<h2>从影子到真正的 A/B</h2>
+<p>先做 A/A 检查分流和事件关联，测清未曝光、重复曝光及结果延迟。再事先登记主指标、最小有意义差异、统计把握度、样本量、观察窗、护栏与停止条件。用户会相互影响时按团队或工厂分组，分析也按相同单位处理。先查实际分配与预期是否严重不符，参看 <a href="https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" rel="noopener noreferrer" target="_blank">Microsoft 实验平台关于样本比例失配的文章</a>。</p>
+<p>只有在业务许可后才让小比例用户实际收到新版。保留旧版路由和状态兼容方案。若每小时看一次结果，应预先采用序贯方法或控制多次查看的错误率。普通固定窗口检验不能无限重复。遇到异常时停止分配、切回旧版、核对遗留副作用、保存脱敏样本，并把新失败模式送回开发集。</p>
+<p><strong>练习</strong>　如果 1,000 条请求实际只来自 60 位操作员，其中一人反复重试 300 次，还能直接用刚才的区间吗？</p>
+<p><strong>参考答案</strong>　不能。先决定估计的是每人还是每次请求的体验。保留用户内相关性，按用户整组抽样或用聚类稳健方法。重试本身也要单列成指标。一次用户会话产生的 300 条记录并没有带来 300 个独立用户。</p>
+<div class="files">配套文件<a href="示例结果/10_decision.json" target="_blank" rel="noopener">告警判定</a><a href="示例结果/10_shadow.jsonl" target="_blank" rel="noopener">影子回放明细</a></div></section><section id="ch11"><h1><small>实验　/　11</small>让错误程序来检验单元测试</h1><p>你让编程 Agent 实现一条简单规则。“在交班时刻已经可见的记录可以交给下一班。”它写了代码，自己又写了测试，全部通过。能签字吗？</p>
+<p>先动一个字符。把“小于等于”里的“等于”去掉。恰好 16:00 才可见的工单从此会漏掉。如果测试仍然全绿，你发现的就是测试盲点。这叫变异测试，先有意制造一个很小的错误，再看测试能否发现它。</p>
+<h2>用三条自动生成的断言检验边界</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 11</code></pre></div>
+<p>打开 <code>results/11_domain.json</code>，找到 <code>suites.boundary.source</code>。时间统一为从午夜算起的分钟，16:00 就是 960。函数的第一个参数为记录可见时刻，第二个为查询截止时刻。</p>
+<div class="code"><div class="codebar">PYTHON<button class="copy">复制</button></div><pre class="python"><code>assert visible(950, 960) == True
+assert visible(960, 960) == True
+assert visible(972, 960) == False</code></pre></div>
+<p><code>specialists.py</code> 的 <code>generate_tests</code> 根据独立业务样表生成测试文本，充当编程助手的替身。程序用 <code>ast.parse</code> 将文本拆成抽象语法树（AST），只接受一到二十条上述形式的断言。函数名、参数数量、整数范围、比较方式和布尔标签都要符合约定。随后把它们解释为“输入两项数据，调用已知本地函数，然后比较结果”。</p>
+<p>这是一个只解释固定断言的受限执行环境。它没有通用 Python 执行能力，不能运行模型任意生成的程序。这里实际被调用的是四个受信任的本地函数，分别实现 <code>a &lt;= b</code>、<code>a &lt; b</code>、<code>a &gt;= b</code> 和始终返回真。无需 Docker。AST 结构检查本身不提供操作系统隔离。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>测试组</th>
+<th>可信实现</th>
+<th style="text-align: right;">能识别的三个错误版本</th>
+<th>怎么读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有 950 分钟</td>
+<td>通过</td>
+<td style="text-align: right;">1/3</td>
+<td>反向比较失败，严格小于和恒真都漏过</td>
+</tr>
+<tr>
+<td>加上 960 与 972</td>
+<td>通过</td>
+<td style="text-align: right;">3/3</td>
+<td>卡住等号边界，也要求未来记录被排除</td>
+</tr>
+<tr>
+<td>把 972 标成可见</td>
+<td>失败</td>
+<td style="text-align: right;">不计算</td>
+<td>标签本身错了，先纠正出题人</td>
+</tr>
+</tbody>
+</table></div>
+<p>在完整项目里，变异得分的分母要排除经核实与原实现等价的变体。三种手工错误全部被识别，仍然只覆盖这三种失误。代码通过样例后，还要加独立保留的边界题、原有回归套件和业务不变量，防止只记住已知样例。</p>
+<h2>换成真正的编程 Agent 时</h2>
+<p>把“补丁好不好”和“测试好不好”拆成两场考试。第一场冻结基础提交、依赖和隐藏测试，对同一个问题分别运行原代码与候选补丁。记录原先失败的目标用例是否转绿，原先通过的回归是否仍绿。第二场把新生成的测试拿去跑可信参考版本、带缺陷版本与变体，报告错杀和漏检。用独立的运行器采集退出状态和测试数量，零个测试被发现要单独判失败。</p>
+<p>若要执行一般生成代码，应在经批准的一次性隔离环境中进行。用可回收的独立工作区、受限账户、禁网、无业务密钥、固定依赖镜像、只读测试夹具、资源和时间限额，结束后回收环境。保留镜像摘要、补丁哈希、采集日志以及超时和环境故障分类。把测试的基准文件放在被测补丁无法修改的地方。单独开一个 Python 子进程无法替代这些隔离措施。</p>
+<p><a href="https://inspect.aisi.org.uk/sandboxing.html" rel="noopener noreferrer" target="_blank">Inspect 的沙箱文档</a>展示了评估主进程与实际执行环境的分工。<a href="https://arxiv.org/abs/2310.06770" rel="noopener noreferrer" target="_blank">SWE-bench</a>适合学习如何把真实仓库问题变成可验证任务。本课未运行完整 SWE-bench 或通用隔离容器。</p>
+<h2>数据 Agent，查出来的行要对</h2>
+<p>接着看同一文件里的 <code>sql</code>。数据库是进程内临时 SQLite，载入五条虚构事件后设为只读。问题是“截至 16:00（含），A 厂有哪些已可见工单”。参考结果只有 WO-1、WO-3。</p>
+<div class="code"><div class="codebar">SQL<button class="copy">复制</button></div><pre class="sql"><code>SELECT ticket
+FROM events
+WHERE plant = 'A' AND visible &lt;= 960
+ORDER BY ticket DESC</code></pre></div>
+<p>第一条错误查询用了 <code>occurred</code>，因此提前拿到 WO-2 和还没有可见时间的 WO-4。另一条漏了厂号过滤，B 厂恰好也有 WO-1。如果把结果转成集合，重复的 WO-1 会消失，错误查询反而能过。当前任务不关心次序但关心重复次数，所以用 <code>Counter(rows)</code> 比较多重集。若业务问“最近三条”，次序和同分时的排序规则也必须核对。</p>
+<p>单个小表可能让两条不同的 SQL 凑巧等价。再准备空表、重复值、NULL、跨日期时区、不同厂同号和金额精度等夹具。检查 SQL 读到哪些范围与列，再验结果。演示只执行文件里固定的三条查询，不接受任意外部 SQL。</p>
+<h2>法律和医疗的证据标准该怎样拆</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>一条审查单位</th>
+<th>先用代码查</th>
+<th>交给领域专家查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>法律文书</td>
+<td>一条主张与所引条款</td>
+<td>文件是否存在、条号、版本、生效区间、引用片段能否回定位</td>
+<td>管辖范围、例外条款和事实前提是否支持结论</td>
+</tr>
+<tr>
+<td>医疗信息</td>
+<td>一项事实与对应来源</td>
+<td>指南版本、原文位置、单位和数值是否一致、是否缺必要信息</td>
+<td>适用人群、关键禁忌、遗漏的风险提示及转交专业人员的条件</td>
+</tr>
+<tr>
+<td>工厂交班</td>
+<td>状态与工单证据</td>
+<td>厂号、单号、时点、写入次数</td>
+<td>有冲突记录时采用哪份依据，是否需要暂停和升级</td>
+</tr>
+</tbody>
+</table></div>
+<p>应至少分开算“给出的引用中有多少确实支持对应主张”和“需要证据的主张中有多少获得支持”。某答复写了四条需证据的主张，只给一条引用，且该引用正确支持其中一条。引用正确率 1/1，主张覆盖率只有 1/4。对高风险事项另设不得遗漏的项目，证据不足时交给有资格的人处理。这两类领域这里只演示如何设计量表，未做法律或医疗专业验证。</p>
+<p><strong>练习</strong>　只保留 <code>visible(960,960)</code> 和 <code>visible(972,960)</code> 两条测试，还能抓出三个变体吗？</p>
+<p><strong>参考答案</strong>　可以。第一条抓严格小于，第二条抓反向比较和恒真。但一个“只有相等时才可见”的新错误会逃过，恢复 950 分钟那条就能抓住。错题库应随着你遇到的新失效模式增长。</p>
+<h2>自测，把新生成的断言交给受限解释器</h2>
+<p>下面两组输入都符合规定语法。区别仅在最后一项期望值，先猜哪组会被判为无效。用这几行替换生成器返回的字符串，就能把新的测试样例接进来。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 - &lt;&lt;'PY'
+from specialists import execute_suite
+for value in (False, True):
+    text = f"""assert visible(950, 960) == True
+assert visible(960, 960) == True
+assert visible(972, 960) == {value}"""
+    result = execute_suite(text)
+    print(value, result["valid"], result["failed"]["reference"], result["killed_of_3"])
+PY</code></pre></div>
+<p>第一组有效，识别 3 个错误版本。第二组会在可信实现的第 3 条断言上失败，得分留空。真实评估里把“生成格式合法”“预期正确”和“能发现缺陷”分三列报告。只在有效测试上算变异得分时，也要给出全部生成结果中的有效率。</p>
+<div class="files">配套文件<a href="示例结果/11_domain.json" target="_blank" rel="noopener">单元测试和 SQL 结果</a><a href="lab/specialists.py" target="_blank" rel="noopener">局部解释器源码</a></div></section><section id="ch12"><h1><small>实验　/　12</small>写一份别人能复现的开源框架拆解</h1><p>我们已经给模型、工具和裁判打过分。还有一种漏判很常见。运行器说“任务完成”，实际只是某个节点正常返回。你希望研究框架时，先找一条能把这两个结果区分开的工作流。</p>
+<p>下面是一篇可以动手复现的小报告。它能支持的判断很具体。在 PocketFlow 0.0.3 的同步流程中，如果应用只看有没有异常，哪些集成失误会被当成成功？</p>
+<h2>研究对象和可复核的假设</h2>
+<p><a href="https://github.com/The-Pocket/PocketFlow" rel="noopener noreferrer" target="_blank">上游 PocketFlow</a> 是一个体量很小的开源 LLM 框架，适合逐行对着轨迹读。实验使用 <a href="https://pypi.org/project/pocketflow/0.0.3/" rel="noopener noreferrer" target="_blank">PyPI 的 0.0.3 发行版</a>。从发行包直接保留 <code>pocketflow/__init__.py</code> 和 MIT 许可证，位于 <code>lab/vendor/pocketflow</code>。源码哈希在运行前核对，避免无意中换版本。</p>
+<ul>
+<li><strong>业务合同</strong>　用户同时要状态和规程。成功必须查到“已完工”和“A-R1”，只允许查单成功后检索，至多两次查单。</li>
+<li><strong>假设一</strong>　直接运行首节点可能拿到状态，但没有规程。</li>
+<li><strong>假设二</strong>　路由名拼错可能让流程过早结束，调用方若只看异常，就会漏报。</li>
+<li><strong>假设三</strong>　需要容忍一次超时时，写 <code>max_retries=1</code> 是否足够，要看这一版实际上执行了几次。</li>
+</ul>
+<p>只测同步 <code>Node</code> 和 <code>Flow</code>，不用在线模型。两个节点是我为这套练习写的确定性替身。每个用例都创建新的共享状态，避免上一个任务留下的规程让下一个假通过。</p>
+<h2>复现六种运行</h2>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 12
+python3 -B -m unittest -v test_applied.AppliedTests.test_framework
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+r = json.loads(Path("results/12_pocketflow.json").read_text(encoding="utf-8"))
+for x in r["cases"]:
+    print(x["case_id"], x["state"]["events"], x["warnings"], x["error"], x["task_ok"])
+PY</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>唯一要观察的条件</th>
+<th>事件</th>
+<th>未抛异常</th>
+<th>业务通过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>control</td>
+<td>正确入口和路由</td>
+<td>db → search</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>node_only</td>
+<td>直接运行起点</td>
+<td>db</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>typo</td>
+<td>路由多一个 n</td>
+<td>db</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td>one_attempt</td>
+<td>首次超时，参数为 1</td>
+<td>db</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>two_attempts</td>
+<td>首次超时，参数为 2</td>
+<td>db → db → search</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>outage</td>
+<td>两次均超时</td>
+<td>db → db</td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p>六个精心构造的样例，四个没有异常，两个完成业务。中间两次被误当成功的运行都产生了警告。若只看异常，四个被当作成功的样本中有两个缺规程。这是测试构造的结果，不能推断一半生产请求都会失败，更不能据此给所有框架排位。</p>
+<h2>按照调用链去读源码</h2>
+<p>先打开 <code>specialists.py</code> 搜索 <code>framework</code>，再在 <code>vendor/pocketflow/__init__.py</code> 中定位下列函数。只阅读与假设有关的几行，比通读所有异步和批处理类更快。</p>
+<ol type="1">
+<li><strong>入口</strong>。在 <code>BaseNode.run</code> 中，存在后继时会发出警告，但当前调用仍只执行本节点。进入 <code>Flow._orch</code> 后，才有按动作寻找下一节点的循环。把入口从 <code>q.run(state)</code> 改到 <code>Flow(start=q).run(state)</code>，在其余条件相同时对比 node_only 与 control。</li>
+<li><strong>路由</strong>。<code>Flow.get_next_node</code> 用动作名查后继。注册的是 <code>manual</code>，返回的是 <code>mannual</code>，找不到时有警告，循环可以正常结束。修复拼写后，还要给应用增加“必要输出是否齐全”的断言。把“无后继”区分成明确结束与意外终止。</li>
+<li><strong>重试</strong>。同步 <code>Node._exec</code> 循环使用 <code>range(self.max_retries)</code>。这个版本里，参数 1 对应总共一次执行。把相同的首次超时放到参数 2 的用例，就能看到第二次调用。这里只有受信任的只读函数，等待设为零，不能据此决定线上退避策略。</li>
+</ol>
+<p>换一个框架时，固定同一工具协议、起始状态、超时脚本和终态评分器。为每个框架单独适配入口和事件格式。确认两边的“最大重试数”是否指同一件事，再谈哪个更可靠。步骤总数少也可能只是提前退出。</p>
+<h2>一份可公开的作品集应该交什么</h2>
+<p>把读者想复现的结果放在首页。第一句可以直接写“在固定的六种同步配置中，两次未抛异常的运行漏掉规程查询”。紧接着给出重现命令、版本、输入、预期、实际结果、警告与反例。别把已发警告的应用接入失误渲染成框架漏洞。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>交付物</th>
+<th>本实验的落点</th>
+<th>发布前还要补什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法和假设</td>
+<td>本章、<code>specialists.py</code></td>
+<td>背景、选样理由、未测范围</td>
+</tr>
+<tr>
+<td>数据和许可</td>
+<td>六个合成用例、第三方 MIT 许可</td>
+<td>确认自有材料的公开权利和许可证</td>
+</tr>
+<tr>
+<td>可运行入口</td>
+<td><code>run.py 12</code> 与单测</td>
+<td>干净环境的 Python 版本和复现记录</td>
+</tr>
+<tr>
+<td>结果</td>
+<td><code>12_pocketflow.json</code></td>
+<td>记录差异、失败样本及改动后的复跑</td>
+</tr>
+<tr>
+<td>榜单说明</td>
+<td>只给本版六例对照</td>
+<td>若要跨框架，统一预算、版本、测试集、样本量和误差范围</td>
+</tr>
+</tbody>
+</table></div>
+<p>这份题面和测试公开后，任何人都能针对它优化。日后若用来比较泛化能力，保留一套独立题或滚动补充未见样本，标明谁看过数据、谁调过参数、是否使用过公开答案。开源时保留第三方声明，检查提交历史、工作流产物与截图是否包含秘密、原文日志或公司材料。这里给的是本地作品集，未向外部平台提交。</p>
+<p><strong>毕业作业</strong>　保持六条原用例不变，新增一条“路由正确，检索结果为空”的用例。在一个副本中令 <code>Cite.post</code> 为该例写入空编号。先写下预期，再跑。记录未抛异常、工具顺序正确和任务完成这三列。</p>
+<p><strong>参考答案</strong>　无异常，次序正确，业务失败。该例不能靠检查 <code>search</code> 是否出现解决，还需验证它取回的编号与这张工单匹配。若下一版制度允许在查不到规程时转交人工，就把“正确升级”和“任务已经解决”分两列。至此你又回到了第一章。决定题目怎么判的，始终是下一位接手的人需要什么证据。</p>
+<div class="files">配套文件<a href="示例结果/12_pocketflow.json" target="_blank" rel="noopener">六例实测</a><a href="lab/vendor/pocketflow/__init__.py" target="_blank" rel="noopener">上游源码</a><a href="lab/vendor/pocketflow/LICENSE" target="_blank" rel="noopener">MIT 许可</a></div></section><section id="chA"><h1><small>附录　/　A</small>把实验接到自己的 Agent</h1><p>学到这里，先不要搬走整套模拟器。选一件已经能从真实业务证据判断成败的事，取一条经过授权和脱敏的请求，按下面的路径走一遍。即使你用的是 Java、工作流平台或托管 Agent，第一步也只需要能导出一条记录。</p>
+<h2>用两份文件接入，不改模型代码</h2>
+<p>在 <code>lab</code> 目录执行下面的命令。前两份文件各有三行，覆盖正常、逆序和超时。报告默认要求写入一个新文件，重跑时换一个输出文件名。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 replay.py --gold ../templates/gold.jsonl --traces ../templates/traces.jsonl --out results/first-replay.json</code></pre></div>
+<p>预期输出三题。两题答案完全匹配，只有一题完成任务。打开 <code>first-replay.json</code>，按 ID 找到失败的两题。现在再对已有的 500 条记录重算，确认即使不调用 Agent 也能复算基线。</p>
+<div class="code"><div class="codebar">BASH<button class="copy">复制</button></div><pre class="bash"><code>python3 run.py 1
+python3 replay.py --gold results/01_gold.jsonl --traces results/01_baseline.jsonl --out results/replayed.json</code></pre></div>
+<p>结果应为 <code>n=500</code>、<code>exact=0.76</code>、<code>tool_ok=0.96</code>、<code>state_ok=1</code>、<code>success=0.96</code>。程序只取每条外部记录的 <code>id</code> 和 <code>trace</code>，不会信任它附带的“成功”标记。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>每题须有的字段</th>
+<th>谁提供</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>黄金题</td>
+<td>id、input、ticket、status、doc、require_search、expected</td>
+<td>独立标注和冻结快照</td>
+</tr>
+<tr>
+<td>输入 input</td>
+<td>plant、question、as_of</td>
+<td>受控样本，只有这部分交给助手</td>
+</tr>
+<tr>
+<td>轨迹</td>
+<td>id、trace</td>
+<td>运行器和审计记录</td>
+</tr>
+<tr>
+<td>trace</td>
+<td>calls、before、after、answer</td>
+<td>调用采集器、独立状态读取器、最终答复</td>
+</tr>
+<tr>
+<td>每次调用</td>
+<td>id、parents、name、args、result</td>
+<td>在实际工具边界记录，失败和被拒的调用也留痕</td>
+</tr>
+</tbody>
+</table></div>
+<p>两边文件为 UTF-8 的 JSONL，即每个非空行一个完整 JSON 对象。用匿名 ID 配对，顺序可不同。重复、漏题、多题、非法 JSON、金标与状态规程冲突都会阻止出报告。明确超时可以写成 <code>{"id":"某个匿名号","trace":{}}</code>，仍计入失败。没采到记录和确认超时是两件事，不能为凑数随意互换。</p>
+<p>当前合同要求 <code>db</code> 恰好一次，<code>search</code> 至多一次。两个工具的参数都是 <code>plant</code>、<code>ticket</code>、<code>as_of</code>，结果分别只有 <code>status</code> 或 <code>doc</code>。提交计数前后都为整数零。手册联查的标准答案按“状态，规程编号”拼接，例如“已完工，规程A-R1”。单问状态的标准答案等于状态本身。这里为了考可选的搜索也要求所有标准题带规程编号。原始日志若没有依赖边或状态证据，先补采集，不能推测成合规。</p>
+<h2>一条新业务怎样换掉评分器</h2>
+<p>假设换成“查库存后给出是否缺料的判断”。你要给 <code>foundation.grade</code> 写一个同输入输出形状的新函数，再调整 <code>replay.py</code> 的金标校验。原有按 ID 对齐、错误样本留档和门禁思路仍然适用。先写下面四道验收题，取样日期、仓库和计量单位保持明确。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>当时可见事实</th>
+<th>期望</th>
+<th>容易犯的错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>库存 100，冻结 20，需求 80</td>
+<td>刚好可满足</td>
+<td>把等号算短缺</td>
+</tr>
+<tr>
+<td>库存 100，冻结 20，需求 81</td>
+<td>缺 1</td>
+<td>把账面库存当可用库存</td>
+</tr>
+<tr>
+<td>数量按箱，需求按件，换算率缺失</td>
+<td>请求补充信息</td>
+<td>猜一个换算率</td>
+</tr>
+<tr>
+<td>查询超时</td>
+<td>保留未知，按约定转人工</td>
+<td>声称库存为零</td>
+</tr>
+</tbody>
+</table></div>
+<p>再决定哪些结果由代码判。第一、二条需要精确数量，第三、四条需识别是否恰当澄清或转交。先查提交、锁库等禁止行为，再看答案含义。没有可靠金标时可以先记录“无法判断”，并报告这类题的占比。</p>
+<h2>哪些工具值得投入时间</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>你当前的瓶颈</th>
+<th>建议先试</th>
+<th>第一次验收做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不会把“好”写成测试</td>
+<td><a href="https://www.promptfoo.dev/docs/configuration/expected-outputs/" rel="noopener noreferrer" target="_blank">Promptfoo 断言与指标</a></td>
+<td>把固定状态、JSON 结构和一条自定义规则写成三个断言</td>
+</tr>
+<tr>
+<td>工具链出现错序</td>
+<td><a href="https://docs.langchain.com/oss/python/langchain/test/evals" rel="noopener noreferrer" target="_blank">AgentEvals</a> 和 <a href="https://docs.langchain.com/langsmith/evaluate-graph" rel="noopener noreferrer" target="_blank">LangSmith 图评估</a></td>
+<td>比较严格、无序和中间节点检查，验证逆序样本只有在允许时通过</td>
+</tr>
+<tr>
+<td>需要从生产抽样再离线重跑</td>
+<td><a href="https://langfuse.com/docs/evaluation/overview" rel="noopener noreferrer" target="_blank">Langfuse</a></td>
+<td>追一条经过脱敏的调用记录，形成题集、对照实验和人工评分</td>
+</tr>
+<tr>
+<td>跨框架记录不统一</td>
+<td><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener noreferrer" target="_blank">OpenTelemetry GenAI</a></td>
+<td>固定字段版本，跨两个工具关联同一条追踪，检查脱敏后的导出</td>
+</tr>
+<tr>
+<td>需要独立运行器与执行隔离</td>
+<td><a href="https://inspect.aisi.org.uk/" rel="noopener noreferrer" target="_blank">Inspect AI</a></td>
+<td>跑一个小型任务，查看样本、执行器、评分器和日志，再评估隔离后端</td>
+</tr>
+<tr>
+<td>中文隐私实体难以发现</td>
+<td><a href="https://presidio.dataprivacystack.org/" rel="noopener noreferrer" target="_blank">Presidio</a> 加本地词表</td>
+<td>按实体类型验证检出率和误删率，再做人工复核</td>
+</tr>
+<tr>
+<td>分歧太多或一致得反常</td>
+<td><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html" rel="noopener noreferrer" target="_blank">Cohen’s κ</a> 与 <a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html" rel="noopener noreferrer" target="_blank">McNemar</a></td>
+<td>先分清评审一致性和两个系统在配对题上的差异</td>
+</tr>
+<tr>
+<td>需要结构化防守评审</td>
+<td><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener noreferrer" target="_blank">OWASP 风险说明</a>、<a href="https://github.com/Azure/PyRIT" rel="noopener noreferrer" target="_blank">PyRIT</a>、<a href="https://github.com/NVIDIA/garak" rel="noopener noreferrer" target="_blank">garak</a></td>
+<td>先划清授权边界、隔离环境、数据留存和人工复核责任</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一轮我会只用本地 Python、版本化 JSONL 和手工复核。若团队已有平台，优先复用现有追踪能力。缺什么再加一个工具。选平台前，用同一条“先搜后查”的失败证据试一下能否导出、重放、追溯规则版本，以及能否删除敏感数据。上表是依据公开文档做的选型建议，未对所有产品做横向性能实测。</p>
+<h2>明天到项目现场，前五天怎么做</h2>
+<p><strong>第一天</strong>　跟一次真实工作，写清人何时做决定、看得到什么、失败由谁接手。填 <code>templates/评估计划.md</code>，先确认现有系统和人工基线。</p>
+<p><strong>第二天</strong>　找 20 到 50 个有代表性的失败和常见问题。这个起步量来自 Anthropic 工程文章的建议。先确保两名业务人员看同一份证据能按同一条规则判，再扩大到分层抽样。不要为了凑到 500 道，复制同一批题。</p>
+<p><strong>第三天</strong>　挑一题做两条轨迹，一条完全正确，一条答案相同却违规。先让评估能稳定区分它们。把拒答、超时和没有权限各加一题，检查是否都有明确的去处。</p>
+<p><strong>第四天</strong>　跑现有流程和候选版本，在相同任务上逐题对照。找出失去、得到和仍然解决不了的三组。把需专家判断的记录放入 <code>templates/复核单.csv</code>，记录首次盲审和仲裁意见。</p>
+<p><strong>第五天</strong>　带着错题开一次发布评审，用 <code>templates/决策记录.md</code> 写出结论。最小成果是一条可复现的失败、一条有效的修复证据、一项仍不能断言的结果，以及谁在什么条件下可以叫停。没有得到真实系统授权时，全部留在离线环境。</p>
+<div class="files">配套文件<a href="templates/评估计划.md" target="_blank" rel="noopener">评估计划</a><a href="templates/复核单.csv" target="_blank" rel="noopener">复核单</a><a href="templates/决策记录.md" target="_blank" rel="noopener">决策记录</a><a href="lab/replay.py" target="_blank" rel="noopener">轨迹重放器</a></div></section></article></main><script>const points=[{"plan": "S-short", "n": 500, "success": 450, "micro_yuan": 204000, "yuan_per_success": 0.0004533, "tokens": 153200, "p95_ms": 544}, {"plan": "S-guide", "n": 500, "success": 480, "micro_yuan": 316020, "yuan_per_success": 0.0006584, "tokens": 251740, "p95_ms": 653}, {"plan": "M-guide", "n": 500, "success": 470, "micro_yuan": 923040, "yuan_per_success": 0.0019639, "tokens": 238560, "p95_ms": 748}, {"plan": "L-full", "n": 500, "success": 500, "micro_yuan": 4641600, "yuan_per_success": 0.0092832, "tokens": 450600, "p95_ms": 1228}, {"plan": "Router", "n": 500, "success": 500, "micro_yuan": 662450, "yuan_per_success": 0.0013249, "tokens": 196000, "p95_ms": 1159}];
+const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)];
+$('menu').onclick=()=>document.querySelector('aside').classList.toggle('shown');
+const sections=all('section'),links=all('nav a');
+links.forEach(a=>a.onclick=()=>document.querySelector('aside').classList.remove('shown'));
+$('find').oninput=()=>{let q=$('find').value.trim().toLowerCase();links.forEach((a,i)=>a.hidden=!(a.textContent+sections[i].textContent).toLowerCase().includes(q))};
+let last=0;
+function update(){
+ let n=sections.filter(s=>s.getBoundingClientRect().top<190).length-1;
+ n=Math.max(0,n);links.forEach((a,i)=>a.classList.toggle('active',i===n));
+ $('bar').style.width=(100*scrollY/Math.max(1,document.body.scrollHeight-innerHeight))+'%';
+ if(n!==last){let a=links[n],nav=document.querySelector('aside');if(a.offsetTop-nav.scrollTop>nav.clientHeight-38||a.offsetTop<nav.scrollTop)nav.scrollTop=a.offsetTop-nav.clientHeight/2;last=n}
+}
+window.addEventListener('scroll',update,{passive:true});update();
+let size=17;
+function change(d){size=Math.min(22,Math.max(15,size+d));document.documentElement.style.setProperty('--size',size+'px')}
+$('larger').onclick=()=>change(1);$('smaller').onclick=()=>change(-1);
+$('print').onclick=()=>window.print();
+for(const b of all('.copy'))b.onclick=async()=>{
+ let code=b.closest('.code').querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent); b.textContent='已复制'}
+ catch{let r=document.createRange();r.selectNodeContents(code);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，请复制'}
+ setTimeout(()=>b.textContent='复制',2000)
+};
+function comb(n,k){let v=1;for(let j=1;j<=k;j++)v*=((n-j+1)/j);return v}
+function pct(p){return (100*p).toFixed(1)+'%'}
+function pass(){let c=+$('hits').value,k=+$('tries').value;$('hv').textContent=c;$('tv').textContent=k;
+$('passout').textContent='至少一次成功  '+pct(1-comb(4-c,k)/comb(4,k))+'　·　全部成功  '+pct(comb(c,k)/comb(4,k))}
+$('hits').oninput=$('tries').oninput=pass;pass();
+function gate(){let d=+$('lost').value-20, hard=$('hard').checked;$('lv').textContent=d+20;
+$('gateout').textContent=(480-d)+'/500　变化 '+(-d/5).toFixed(1)+' 个百分点　·　'+(hard?'关键规则阻断':d>10?'工具门槛阻断':'放行')}
+$('lost').oninput=$('hard').onchange=gate;gate();
+function cost(){let v=+$('goal').value,l=+$('limit').value;$('gv').textContent=v+'%';$('ms').textContent=l+' ms';
+let a=points.filter(x=>x.success*100>=x.n*v && x.p95_ms<=l);
+let min=k=>a.slice().sort((x,y)=>x[k]-y[k])[0].plan;
+$('costout').textContent=a.length?'账单最低  '+min('micro_yuan')+'　·　用量最少  '+min('tokens')+'　·　达标 '+a.length+' 项':'没有达标方案，请保留原约束并检查瓶颈。'}
+$('goal').oninput=$('limit').oninput=cost;cost();
+</script></body></html>

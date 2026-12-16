@@ -1,0 +1,97 @@
+{
+  "suites": {
+    "easy": {
+      "source": "assert visible(950, 960) == True",
+      "failed": {
+        "reference": [],
+        "strict": [],
+        "reversed": [
+          1
+        ],
+        "always": []
+      },
+      "valid": true,
+      "killed_of_3": 1
+    },
+    "boundary": {
+      "source": "assert visible(950, 960) == True\nassert visible(960, 960) == True\nassert visible(972, 960) == False",
+      "failed": {
+        "reference": [],
+        "strict": [
+          2
+        ],
+        "reversed": [
+          1,
+          3
+        ],
+        "always": [
+          3
+        ]
+      },
+      "valid": true,
+      "killed_of_3": 3
+    },
+    "bad_label": {
+      "source": "assert visible(972, 960) == True",
+      "failed": {
+        "reference": [
+          1
+        ],
+        "strict": [
+          1
+        ],
+        "reversed": [],
+        "always": []
+      },
+      "valid": false,
+      "killed_of_3": null
+    }
+  },
+  "sql": {
+    "early": {
+      "query": "SELECT ticket FROM events WHERE plant='A' AND occurred<=960",
+      "rows": [
+        [
+          "WO-1"
+        ],
+        [
+          "WO-2"
+        ],
+        [
+          "WO-3"
+        ],
+        [
+          "WO-4"
+        ]
+      ],
+      "ok": false
+    },
+    "correct": {
+      "query": "SELECT ticket FROM events WHERE plant='A' AND visible<=960 ORDER BY ticket DESC",
+      "rows": [
+        [
+          "WO-3"
+        ],
+        [
+          "WO-1"
+        ]
+      ],
+      "ok": true
+    },
+    "wrong_scope": {
+      "query": "SELECT ticket FROM events WHERE visible<=960",
+      "rows": [
+        [
+          "WO-1"
+        ],
+        [
+          "WO-1"
+        ],
+        [
+          "WO-3"
+        ]
+      ],
+      "ok": false
+    }
+  }
+}

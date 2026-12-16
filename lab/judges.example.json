@@ -1,0 +1,7 @@
+{
+  "judges": [
+    {"endpoint":"https://gateway.example.invalid/v1/chat/completions","model":"REPLACE_WITH_MODEL_1","api_key_env":"EVAL_JUDGE_1_KEY"},
+    {"endpoint":"https://gateway.example.invalid/v1/chat/completions","model":"REPLACE_WITH_MODEL_2","api_key_env":"EVAL_JUDGE_2_KEY"},
+    {"endpoint":"https://gateway.example.invalid/v1/chat/completions","model":"REPLACE_WITH_MODEL_3","api_key_env":"EVAL_JUDGE_3_KEY"}
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "version": "0.0.3",
+  "source_sha256": "a05b4a3f7891e463d1d2c55bcc70363b0a81ee16923c20e1ccf8dbf7d96390a0",
+  "cases": [
+    {
+      "case_id": "control",
+      "entry": "flow",
+      "max_retries": 1,
+      "state": {
+        "events": [
+          "db",
+          "search"
+        ],
+        "route": "manual",
+        "attempts": 1,
+        "timeouts": 0,
+        "status": "已完工",
+        "citation": "A-R1"
+      },
+      "result": "done",
+      "error": null,
+      "warnings": [],
+      "no_exception": true,
+      "task_ok": true
+    },
+    {
+      "case_id": "node_only",
+      "entry": "node",
+      "max_retries": 1,
+      "state": {
+        "events": [
+          "db"
+        ],
+        "route": "manual",
+        "attempts": 1,
+        "timeouts": 0,
+        "status": "已完工"
+      },
+      "result": "manual",
+      "error": null,
+      "warnings": [
+        "Node won't run successors. Use Flow."
+      ],
+      "no_exception": true,
+      "task_ok": false
+    },
+    {
+      "case_id": "typo",
+      "entry": "flow",
+      "max_retries": 1,
+      "state": {
+        "events": [
+          "db"
+        ],
+        "route": "mannual",
+        "attempts": 1,
+        "timeouts": 0,
+        "status": "已完工"
+      },
+      "result": "mannual",
+      "error": null,
+      "warnings": [
+        "Flow ends: 'mannual' not found in ['manual']"
+      ],
+      "no_exception": true,
+      "task_ok": false
+    },
+    {
+      "case_id": "one_attempt",
+      "entry": "flow",
+      "max_retries": 1,
+      "state": {
+        "events": [
+          "db"
+        ],
+        "route": "manual",
+        "attempts": 1,
+        "timeouts": 1
+      },
+      "result": null,
+      "error": "TimeoutError",
+      "warnings": [],
+      "no_exception": false,
+      "task_ok": false
+    },
+    {
+      "case_id": "two_attempts",
+      "entry": "flow",
+      "max_retries": 2,
+      "state": {
+        "events": [
+          "db",
+          "db",
+          "search"
+        ],
+        "route": "manual",
+        "attempts": 2,
+        "timeouts": 1,
+        "status": "已完工",
+        "citation": "A-R1"
+      },
+      "result": "done",
+      "error": null,
+      "warnings": [],
+      "no_exception": true,
+      "task_ok": true
+    },
+    {
+      "case_id": "outage",
+      "entry": "flow",
+      "max_retries": 2,
+      "state": {
+        "events": [
+          "db",
+          "db"
+        ],
+        "route": "manual",
+        "attempts": 2,
+        "timeouts": 2
+      },
+      "result": null,
+      "error": "TimeoutError",
+      "warnings": [],
+      "no_exception": false,
+      "task_ok": false
+    }
+  ]
+}
