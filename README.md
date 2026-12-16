@@ -16,6 +16,7 @@
 ```bash
 git clone https://github.com/yll2wcf/agent-evals-lab.git
 cd agent-evals-lab/lab
+python3 --version
 python3 run.py 2
 ```
 
@@ -27,7 +28,7 @@ python3 run.py all
 python3 -B -m unittest discover -v
 ```
 
-实验结果写入 `lab/results/`，重跑会更新同名文件。用 `--out trial-02` 保留另一轮。Windows 可将 `python3` 换成 `py -3`。
+实验结果写入 `lab/results/`，重跑会更新同名文件。用 `--out trial-02` 保留另一轮。如果 macOS 自带的 `python3` 版本较旧，且已安装 Python 3.12，可将命令中的 `python3` 改为 `python3.12`。Windows 可用 `py -3.12`。
 
 **无需写代码也能练习**。解压完整项目，双击根目录的 `开始学习.html`，试算多次成功率、回归门槛和不同预算下的模型选择。打开 `示例结果/08_review.html` 进行盲审、查看裁判分歧并导出标注。GitHub 的文件预览只显示 HTML 源码。
 

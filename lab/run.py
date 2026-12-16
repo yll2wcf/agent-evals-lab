@@ -2,6 +2,7 @@
 import argparse
 import importlib
 import json
+import sys
 from pathlib import Path
 
 MODULES = ("foundation", "foundation", "judging", "resilience", "resilience", "foundation",
@@ -9,6 +10,11 @@ MODULES = ("foundation", "foundation", "judging", "resilience", "resilience", "f
 
 
 def main():
+    if sys.version_info < (3, 10):
+        raise SystemExit(
+            f"当前 Python {sys.version_info.major}.{sys.version_info.minor}，实验需要 3.10 或更高版本。"
+            "已安装 Python 3.12 时可运行 python3.12 run.py all 或 py -3.12 run.py all。"
+        )
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", nargs="?", default="all", choices=["all"]+[str(i) for i in range(1,13)])
     parser.add_argument("--out", type=Path, default=Path("results"))
